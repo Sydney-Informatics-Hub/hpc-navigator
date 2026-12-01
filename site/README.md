@@ -22,16 +22,10 @@ The pages work without JavaScript; it adds the hero animation, tabs, copy button
 and the theme switch. After changing the CSS or JavaScript, raise the `?v=` number on their
 links in both pages so browsers fetch the new files.
 
-## Before launch
+## Still to fill in
 
-The pages are written as if 0.1.0 were released. Check or fill in:
-
-- The arXiv link and `eprint` in `index.html` (search for `TODO`).
-- The licence in both footers (Apache-2.0 is proposed, not yet chosen) and the "Open source"
-  label in the hero.
-- The repository URL (`github.com/Sydney-Informatics-Hub/hpc-navigator`) and the Pages URL in
-  the `og:image` tags (`sydney-informatics-hub.github.io/hpc-navigator`).
-- `uv tool install hpcnav` and `pip install hpcnav-job` only work once 0.1.0 is on PyPI.
+- The arXiv link and `eprint` in `index.html` (search for `TODO`), once the preprint has its
+  identifier; add them to the repository's README too.
 - Apollo's numbers (540 researchers, 191 projects, 14 October 2026) are from the paper; update
   them with it.
 

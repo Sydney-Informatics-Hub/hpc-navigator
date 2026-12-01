@@ -8,7 +8,7 @@
 
 [Website](https://sydney-informatics-hub.github.io/hpc-navigator/) ·
 [Apollo at the University of Sydney](https://sydney-informatics-hub.github.io/hpc-navigator/apollo.html) ·
-[Paper](https://arxiv.org/abs/TODO)
+Paper: arXiv link to follow
 
 HPC Navigator is a researcher's app between your AI agent and a shared GPU cluster. The agent
 (Claude, Codex or any agent that can run a command) still works out what you ask for. HPC
@@ -214,16 +214,14 @@ Everything runs offline: no cluster, no credentials. See [`CONTRIBUTING.md`](CON
 
 ## Citing
 
-If HPC Navigator helps your research, please cite the paper:
+If HPC Navigator helps your research, please cite the paper (its arXiv identifier is to follow):
 
 ```bibtex
 @misc{haan2026hpcnavigator,
   title         = {{HPC Navigator}: A Researcher's App for Using Shared {GPU} Clusters with {AI} Agents},
   author        = {Haan, Sebastian},
   year          = {2026},
-  eprint        = {TODO},
-  archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/TODO}
+  note          = {Preprint}
 }
 ```
 
