@@ -659,7 +659,9 @@ meter {
 
 .timeline li {
   display: grid;
-  grid-template-columns: minmax(9rem, auto) 1fr;
+  /* minmax(0, ...) lets the text column shrink below a long unbroken word, such as a
+     checkpoint path, so the page never scrolls sideways on a phone */
+  grid-template-columns: minmax(9rem, auto) minmax(0, 1fr);
   gap: 0.75rem;
   padding: 0.2rem 0;
 }
@@ -672,6 +674,8 @@ meter {
   display: inline-flex;
   gap: 0.35rem;
   align-items: baseline;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .log {
@@ -1126,4 +1130,6 @@ td.num {
   .form { grid-template-columns: minmax(0, 1fr); }
   .form p { grid-column: 1; }
   .template { grid-template-columns: minmax(0, 1fr); }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0.35rem 0; }
+  .timeline time { font-size: 0.9rem; }
 }
