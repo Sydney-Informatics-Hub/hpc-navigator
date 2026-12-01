@@ -1,0 +1,222 @@
+{
+ "workloads": [
+  {
+   "id": "00000000-0000-4000-8000-000000000000",
+   "name": "running-1",
+   "type": "Training",
+   "phase": "Running",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T06:58:00Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "name": "stuck-start",
+   "type": "Training",
+   "phase": "Initializing",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T08:49:50Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "name": "waiting-1",
+   "type": "Training",
+   "phase": "Pending",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T08:30:00Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "name": "crashy",
+   "type": "Training",
+   "phase": "Running",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T08:39:50Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000099",
+   "name": "crash-pending",
+   "type": "Training",
+   "phase": "Pending",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T08:39:50Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "name": "frac-done",
+   "type": "Training",
+   "phase": "Completed",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T05:17:37Z"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "name": "crashloop",
+   "type": "Training",
+   "phase": "Failed",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T05:17:36Z"
+  },
+  {
+   "id": "ff583d2b-8881-5fcb-86cd-784dc615ec9c",
+   "name": "demo-frac-real",
+   "type": "Training",
+   "phase": "Completed",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-09-29T01:30:08.255426Z",
+   "completedAt": "2026-09-29T01:33:04.410101Z",
+   "phaseUpdatedAt": "2026-09-29T01:33:04.410101Z",
+   "preemptible": true,
+   "runningPods": 0,
+   "requestedPods": {
+    "number": 1
+   },
+   "totalPendingTimeSeconds": 4,
+   "totalRunningTimeSeconds": 24,
+   "workloadRequestedResources": {
+    "cpu": {
+     "request": 2
+    },
+    "cpuMemory": {
+     "request": "16G"
+    },
+    "gpu": {
+     "request": 0.1
+    },
+    "gpuRequestType": "portion"
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-09-29T01:30:13Z",
+     "status": "False",
+     "type": "Suspended"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:30:13Z",
+     "status": "False",
+     "type": "Failed"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:33:04Z",
+     "status": "True",
+     "type": "Succeeded"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:30:17Z",
+     "status": "False",
+     "type": "Pending"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:33:03Z",
+     "message": "job completed",
+     "status": "False",
+     "type": "Ready"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:33:03Z",
+     "status": "False",
+     "type": "Initialized"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:30:13Z",
+     "status": "False",
+     "type": "Degraded"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:30:13Z",
+     "status": "True",
+     "type": "LastReconcileSucceeded"
+    }
+   ]
+  },
+  {
+   "id": "31141eb6-4e9e-530f-aaaa-8564047d93f6",
+   "name": "demo-gpu-real",
+   "type": "Training",
+   "phase": "Completed",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-09-29T03:02:41.128096Z",
+   "completedAt": "2026-09-29T03:53:28.131984Z",
+   "phaseUpdatedAt": "2026-09-29T03:53:28.131984Z",
+   "preemptible": true,
+   "runningPods": 0,
+   "requestedPods": {
+    "number": 1
+   },
+   "totalPendingTimeSeconds": 1,
+   "totalRunningTimeSeconds": 3031,
+   "workloadRequestedResources": {
+    "cpu": {
+     "request": 8
+    },
+    "cpuMemory": {
+     "request": "256G"
+    },
+    "gpu": {
+     "request": 1
+    },
+    "gpuRequestType": "portion"
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-09-29T03:53:26Z",
+     "message": "job completed",
+     "status": "False",
+     "type": "Ready"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:02:43Z",
+     "status": "True",
+     "type": "LastReconcileSucceeded"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:02:43Z",
+     "status": "False",
+     "type": "Suspended"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:02:43Z",
+     "status": "False",
+     "type": "Failed"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:53:28Z",
+     "status": "True",
+     "type": "Succeeded"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:02:44Z",
+     "status": "False",
+     "type": "Pending"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:53:26Z",
+     "status": "False",
+     "type": "Initialized"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T03:02:43Z",
+     "status": "False",
+     "type": "Degraded"
+    }
+   ]
+  },
+  {
+   "id": "00000000-0000-4000-8000-900000000008",
+   "name": "someone-elses-training",
+   "type": "Training",
+   "phase": "Running",
+   "projectName": "test-proj",
+   "submittedBy": "colleague@example.org",
+   "createdAt": "2026-10-14T07:00:00Z"
+  }
+ ]
+}

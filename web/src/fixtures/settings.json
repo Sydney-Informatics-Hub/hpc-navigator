@@ -1,0 +1,91 @@
+{
+  "advice": true,
+  "alerts": {
+    "browser": false,
+    "quiet_from": null,
+    "quiet_to": null,
+    "rules": [
+      {
+        "id": "crash_loop",
+        "name": "A job restarts after a crash (from the second restart)",
+        "on": true
+      },
+      {
+        "id": "guard",
+        "name": "A guard inside a job stopped it (crash loop, time cap, idle GPU)",
+        "on": true
+      },
+      {
+        "id": "stuck_start",
+        "name": "A job is stuck starting for more than 3 minutes",
+        "on": true
+      },
+      {
+        "id": "job_ended",
+        "name": "A job finished or failed",
+        "on": true
+      },
+      {
+        "id": "gpu_idle",
+        "name": "A job's GPU is idle for 30 minutes",
+        "on": true
+      },
+      {
+        "id": "low_efficiency",
+        "name": "Low GPU efficiency for 20 minutes, after a job's first 10",
+        "on": true
+      },
+      {
+        "id": "stale_checkpoint",
+        "name": "A running job's last checkpoint is old",
+        "on": true
+      },
+      {
+        "id": "approval_waiting",
+        "name": "A request waits for your approval",
+        "on": true
+      },
+      {
+        "id": "maintenance_risk",
+        "name": "Maintenance within 48 hours while a running job has no checkpoint",
+        "on": true
+      },
+      {
+        "id": "allocation_low",
+        "name": "Your allocation runs out within 4 weeks at this rate",
+        "on": true
+      },
+      {
+        "id": "allocation_round",
+        "name": "An allocation round closes within 4 weeks",
+        "on": true
+      },
+      {
+        "id": "transfer_failed",
+        "name": "A data transfer failed or its checksums don't match",
+        "on": true
+      },
+      {
+        "id": "transfer_ready",
+        "name": "A queued transfer is ready for your steps (its job finished)",
+        "on": true
+      },
+      {
+        "id": "cluster_changed",
+        "name": "The cluster changed in a way HPC Navigator doesn't know yet",
+        "on": true
+      }
+    ]
+  },
+  "domains": [
+    {
+      "about": "Pipelines, basecalling, structure prediction and single-cell work: templates, tool profiles, known errors, progress from Nextflow and Dorado files, a glossary and suggested images.",
+      "name": "bioinformatics",
+      "on": false,
+      "suggested": false,
+      "title": "Bioinformatics"
+    }
+  ],
+  "environments": [],
+  "restricted": false
+}

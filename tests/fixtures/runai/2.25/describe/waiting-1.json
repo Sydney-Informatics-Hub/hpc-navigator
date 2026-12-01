@@ -1,0 +1,40 @@
+{
+ "general": {
+  "name": "waiting-1",
+  "phase": "Pending",
+  "phaseMessage": null,
+  "createdAt": "2026-10-14T08:30:00Z",
+  "updatedAt": "2026-10-14T08:59:00Z",
+  "project": "test-proj",
+  "submittedBy": "user@example.org",
+  "type": "Training"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 1
+   },
+   "cpuCores": {
+    "requested": 8
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "64G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 1,
+   "cpuCores": 8,
+   "gpuMemory": "",
+   "cpuMemory": "64G"
+  }
+ },
+ "podsInfo": {
+  "pods": []
+ },
+ "events": []
+}

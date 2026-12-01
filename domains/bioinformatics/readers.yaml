@@ -1,0 +1,19 @@
+# Which progress reader (reviewed code, hpcnav.progress_readers) reads which files of which
+# tool's jobs. Patterns are inside the job's working folder (its spec's workdir); the newest
+# matching file is read.
+- id: nextflow-trace
+  reader: nextflow_trace
+  tool: nextflow
+  files:
+    - results/pipeline_info/execution_trace*.txt
+    - pipeline_info/execution_trace*.txt
+    - "*/pipeline_info/execution_trace*.txt"
+    - trace.txt
+  unit: tasks
+  source: {tag: docs, url: "https://www.nextflow.io/docs/latest/reports.html"}
+- id: dorado-summary
+  reader: dorado_summary
+  tool: dorado
+  files: [sequencing_summary*.txt, "*/sequencing_summary*.txt"]
+  unit: reads basecalled
+  source: {tag: docs, url: "https://github.com/nanoporetech/dorado"}

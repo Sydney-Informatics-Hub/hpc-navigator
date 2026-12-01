@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.waiting",
+  "title": "job.waiting",
+  "description": "Why a job is waiting, in one plain sentence.",
+  "type": "object",
+  "required": [
+    "plain"
+  ],
+  "properties": {
+    "reason_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plain": {
+      "type": "string"
+    },
+    "since": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "additionalProperties": true
+}

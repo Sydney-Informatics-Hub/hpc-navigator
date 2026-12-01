@@ -1,0 +1,66 @@
+# Tool profiles: the GPU use to expect from each tool, so a tool is judged by its own standard.
+# A job within its tool's range reads "as expected for <tool>" and raises no efficiency alert.
+# Every profile here is `inferred` until measured on Apollo (or confirmed by a
+# person who has measured it): until then it is shown in a verdict's evidence, never applied.
+# A job is matched by labels.tool naming the id, else by its image, else by its command.
+- id: nextflow
+  tool: Nextflow
+  match:
+    images: ['(^|/)nextflow/nextflow[:@]']
+    commands: ['(^|[\s/;&|])nextflow\s+run\b']
+  gpu:
+    busy_pct: {low: 1, high: 100}
+  note: >-
+    A pipeline in one job runs CPU steps and GPU steps in turn, so low average GPU use is
+    expected; a GPU idle for long still means its steps would be better as their own jobs.
+  source: {tag: inferred, note: "to be measured on Apollo"}
+- id: dorado
+  tool: Dorado
+  match:
+    images: ['(^|/)(ontresearch|nanoporetech)/dorado[:@]']
+    commands: ['(^|[\s/;&|])dorado\s+basecaller\b']
+  gpu:
+    busy_pct: {low: 70, high: 100}
+    fraction_enough: false
+  note: Basecalling keeps a GPU busy; a fraction slows it down.
+  source: {tag: inferred, note: "to be measured on Apollo"}
+- id: alphafold3
+  tool: AlphaFold3
+  match:
+    images: ['alphafold3[:@]']
+    commands: ['run_alphafold\.py']
+  gpu:
+    busy_pct: {low: 5, high: 100}
+    fraction_enough: true
+  note: >-
+    The onboarding guide runs the prediction step on a tenth of a GPU; the database search
+    needs no GPU at all.
+  source: {tag: inferred, note: "fraction from the onboarding guide, Step 5; GPU busy to be measured on Apollo"}
+- id: colabfold
+  tool: ColabFold
+  match:
+    images: ['(^|/)colabfold[:@]']
+    commands: ['(^|[\s/;&|])colabfold_batch\b']
+  gpu:
+    busy_pct: {low: 20, high: 100}
+  note: Busy while predicting; waits while alignments come back from the MSA server.
+  source: {tag: inferred, note: "to be measured on Apollo"}
+- id: scvi-tools
+  tool: scvi-tools
+  match:
+    commands: ['scvi[-_]tools|import scvi\b']
+  gpu:
+    busy_pct: {low: 10, high: 90}
+    fraction_enough: true
+  note: Small models on large tables; the GPU often waits on data, and a fraction is likely enough.
+  source: {tag: inferred, note: "to be measured on Apollo"}
+- id: parabricks
+  tool: Parabricks
+  match:
+    images: ['clara-parabricks[:@]']
+    commands: ['(^|[\s/;&|])pbrun\s']
+  gpu:
+    busy_pct: {low: 60, high: 100}
+    fraction_enough: false
+  note: Built to keep whole GPUs busy.
+  source: {tag: inferred, note: "to be measured on Apollo"}

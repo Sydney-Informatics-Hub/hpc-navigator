@@ -1,0 +1,57 @@
+- id: scheduler
+  statement: Kubernetes scheduled by NVIDIA Run:ai 2.25; CLI runai-cli/2.25.28
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25, driver 580.173.02"}
+- id: driver
+  statement: NVIDIA driver 580.173.02 since the October 2026 upgrade (550.163.01 before it; the upgrade notice said 580.82.07, which the GPUs never reported)
+  source: {tag: observed, date: "2026-10-26", platform: "Run:ai 2.25", command: "nvidia-smi in a 0.1-GPU job"}
+- id: no-ssh
+  statement: No SSH, no login node, no Slurm, no Apptainer and no sudo in containers
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §1 and §8"}
+- id: gpu-types
+  statement: GPUs include H200 with 141 GB
+  source: {tag: docs, url: "https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/notebooks/cluster_intro.html", note: "guide §1"}
+- id: free-cpu-jobs
+  statement: CPU-only throwaway jobs don't count against the GPU allocation
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "from the guide"}
+- id: fraction-charging
+  statement: A fractional GPU may be charged as a whole GPU
+  source: {tag: inferred, note: "unknown until spike S-6; shown as a caveat only"}
+- id: idle-gpu-timeout
+  statement: "Projects have an idle-GPU timeout: a job whose GPUs stay idle is warned (WorkloadTimeoutApproaching: 'the job will be terminated in 5 h') and then ended"
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "runai training standard describe JOB -o json (events)", note: "the timeout's length per project is not known"}
+- id: pod-environment
+  statement: Pods get RUNAI_JOB_NAME, RUNAI_PROJECT, POD_INDEX and POD_UUID in their environment
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "env in a CPU training"}
+- id: cli-version-output
+  statement: "`runai version` prints the CLI's version, e.g. 'runai-cli/2.25.28 sdk/2.114.4', not the control plane's"
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "runai version"}
+- id: list-raw
+  statement: "`runai training list --json --raw` gives the API's workload objects, with submittedBy, createdAt, completedAt, running and pending seconds and conditions; without --raw only name, phase and pod counts"
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "runai training list -p P --json --raw"}
+- id: mount-root-not-writable
+  statement: The PVC mount root is not writable; each project member writes in their own folder under it
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "mkdir at the mount root in a CPU training"}
+- id: ngc-compat-folder
+  statement: "nvcr.io/nvidia/pytorch:25.06-py3 lists /usr/local/cuda/compat/lib on LD_LIBRARY_PATH, but the folder is absent; its forward-compatibility libcuda (575.57.08) is in compat/lib.real and the image's entrypoint links it only for an older driver. With Apollo's 580 driver it stays unused, and the image's PyTorch (CUDA 12.9) suits the driver"
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25, driver 580.173.02", command: "python -m hpcnav_job.envcheck in a CPU training"}
+- id: command-skips-entrypoint
+  statement: "A training's --command replaces the image's entrypoint, so NGC's start-up checks (/opt/nvidia/entrypoint.d) do not run"
+  source: {tag: inferred, note: "Kubernetes command overrides ENTRYPOINT; not checked on Apollo"}
+- id: workload-types
+  statement: "Two workload types: a workspace stays up until it is suspended or deleted (interactive work); a training runs its command and ends. Prefer trainings for agent work: they need no terminal, end on their own and start more reliably (a CPU workspace sat Pending for over 40 min on 2026-09-30 while trainings of the same size started in under a minute). Workspaces are listed as not preemptible, trainings as preemptible"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§1"}
+- id: fraction-memory-and-busy
+  statement: "Inside a GPU-fraction job nvidia-smi shows the fraction's own memory (14,378 of 143,771 MiB at 0.1), but the whole GPU's busy figure and power, other jobs' work included: a 0.1 job alone read 92-100 % busy, and another read 100 % while it slept. Judge a fraction by its own processes, not the busy figure"
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25, driver 580.173.02", note: "guide §5.1 (memory also 2026-09-29); busy while sleeping seen again 2026-11-05"}
+- id: small-fraction-ram
+  statement: "The small-fraction preset (a tenth of a GPU) grants only 100M of CPU memory; anything beyond a trivial check needs its own cpu and memory"
+  source: {tag: observed, date: "2026-09-29", platform: "Run:ai 2.24", note: "guide §5.1"}
+- id: retention-30-days
+  statement: "The PVC is free, temporary and not backed up: users must delete unused files within 30 days of a job finishing, and SIH may delete data inactive for 30 days. Results worth keeping go to the Research Data Store, which is backed up"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§7.3"}
+- id: support
+  statement: "Apollo support goes through the Research Computing support form linked from the Apollo GPU cluster wiki page (https://sydneyuni.atlassian.net/wiki/spaces/RC/pages/3579674625), not by email. For an admin step (a folder made, a quota raised, a data source added) give the researcher the exact request to paste"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§8"}
+- id: acknowledgement
+  statement: "SIH asks publications to acknowledge the facility: 'The authors acknowledge the use of the Apollo GPU cluster, a service provided by the Sydney Informatics Hub, a Core Research Facility of the University of Sydney.' Remind the researcher when the work leads to a paper"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§8"}

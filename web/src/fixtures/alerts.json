@@ -1,0 +1,96 @@
+{
+  "alerts": [
+    {
+      "closed_at": null,
+      "gpu_hours": 12.0,
+      "id": 8,
+      "link": "/",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "approval_waiting",
+      "rule_name": "A request waits for your approval",
+      "severity": "warn",
+      "site": "demo",
+      "subject": "request:2",
+      "title": "Waiting for your approval: Submit esm2-full-1105-0250-d9e1 on Demo cluster: 2 GPUs for about 6 h, about 12 GPU-hours; at most 18.3, counting start-up and stopping after the time cap at 9 h"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 0.028,
+      "id": 6,
+      "link": "/jobs/demo/1004",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "job_ended",
+      "rule_name": "A job finished or failed",
+      "severity": "bad",
+      "site": "demo",
+      "subject": "1004",
+      "title": "test-run: Stopped with an error: exit code 1"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 0.084,
+      "id": 5,
+      "link": "/jobs/demo/1006",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "guard",
+      "rule_name": "A guard inside a job stopped it (crash loop, time cap, idle GPU)",
+      "severity": "bad",
+      "site": "demo",
+      "subject": "1006",
+      "title": "crashy: The crash loop guard stopped it"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 0.084,
+      "id": 4,
+      "link": "/jobs/demo/1006",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "crash_loop",
+      "rule_name": "A job restarts after a crash (from the second restart)",
+      "severity": "bad",
+      "site": "demo",
+      "subject": "1006",
+      "title": "crashy: Restarting after a crash (attempt 3)"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 0.184,
+      "id": 3,
+      "link": "/jobs/demo/1005",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "stuck_start",
+      "rule_name": "A job is stuck starting for more than 3 minutes",
+      "severity": "bad",
+      "site": "demo",
+      "subject": "1005",
+      "title": "stuck-start: Stuck starting on node node-03, and the GPU is held"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 2.0,
+      "id": 2,
+      "link": "/jobs/demo/1009",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "job_ended",
+      "rule_name": "A job finished or failed",
+      "severity": "bad",
+      "site": "demo",
+      "subject": "1009",
+      "title": "too-long: Stopped with an error: it reached its time limit"
+    },
+    {
+      "closed_at": null,
+      "gpu_hours": 0.0,
+      "id": 7,
+      "link": "/jobs/demo/1003",
+      "opened_at": "2026-11-05T02:50:29.977Z",
+      "rule": "job_ended",
+      "rule_name": "A job finished or failed",
+      "severity": "info",
+      "site": "demo",
+      "subject": "1003",
+      "title": "dorado-basecall finished"
+    }
+  ],
+  "open": 7
+}

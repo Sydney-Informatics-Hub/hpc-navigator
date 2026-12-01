@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:verdict.feedback",
+  "title": "verdict.feedback",
+  "description": "A person said a verdict is wrong (or right), for tuning the thresholds. Added within v1: a new kind is an additive change.",
+  "type": "object",
+  "required": ["verdict", "agrees"],
+  "properties": {
+    "verdict": {"enum": ["working_well", "waiting_on_cpu", "waiting_on_data", "too_big_a_gpu", "idle", "held_not_started"]},
+    "detail": {"type": ["string", "null"]},
+    "thresholds_version": {"type": ["string", "null"]},
+    "agrees": {"type": "boolean"},
+    "note": {"type": ["string", "null"], "maxLength": 1000}
+  },
+  "additionalProperties": true
+}

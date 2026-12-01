@@ -1,0 +1,56 @@
+# Apollo, the University of Sydney's GPU cluster: HPC Navigator site config (level 0, §5B.1).
+# `hpcnav site add apollo` copies this file to ~/.hpcnav/sites/apollo.yaml for you to edit.
+schema: hpcnav.site/1
+site: apollo
+display_name: Apollo, University of Sydney
+command_alias: apollo            # `apollo doctor` runs `hpcnav doctor --site apollo`
+trust:
+  label: draft                   # community once a person has reviewed this folder; stale is worked out
+  verified: null                 # {date, by, platform} once a person has run it on Apollo
+scheduler:
+  type: runai                    # adapter family (the Run:ai adapter is WP1.4, not built yet)
+  version: "2.25"                # expected; the adapter detects the real one and picks a dialect
+  connection: local_cli          # the runai CLI on the laptop, over the university VPN
+  cli_paths: ["~/.runai/bin"]    # guide §3: the CLI is often not on a non-interactive PATH
+  projects: []                   # your Run:ai project(s): see `runai project list` (guide §3)
+  api_base: null                 # discovered from the CLI config at runtime; never hard-coded
+  free_cpu_jobs: true            # CPU-only throwaway jobs don't count against the GPU allocation
+  check_image: nvcr.io/nvidia/pytorch:25.06-py3   # for throwaway CPU checks: cached on the nodes, has bash and python3
+runtime:
+  containers: docker
+  gpu_sharing: fraction
+  driver: "580.173.02"           # nvidia-smi, 2026-10-14 and 2026-10-26 (the upgrade notice said 580.82.07)
+gpu_types:
+  - {name: H200, memory_gb: 141}
+storage:
+  workdir_env: WORKDIR           # the project's own folder under the PVC mount (guide §3)
+  mount_env: MOUNT
+  events_dir: "$WORKDIR/.hpcnav/events"
+  claim: null                    # your project's PVC claim: `runai pvc list -p PROJECT` (exa-pvc-PROJECT, or pvc-PROJECT for older projects)
+  mount: null                    # where it is mounted, usually /scratch/PROJECT (guide §3)
+  workdir: null                  # your own folder under it, e.g. /scratch/PROJECT/yourname
+transfer_routes: [globus, sftp, in_pod_download]   # add copyparty_workspace only as a last resort
+transfer:
+  remotes:
+    rds:                         # guide §6.7 (b) and the "transfer data" page
+      host: null                 # RDS's sftp host, as the guide's "transfer data" page names it
+      roots: ["/rds"]            # narrow it to your project: /rds/PRJ-<shortcode>
+      user: null                 # your UniKey; the password is typed by you, never stored
+      about: the university's Research Data Store
+  workspace: data-transfer-workspace   # the CPU workspace template where sftp is typed
+  globus:
+    collections: {}              # Apollo's and RDS's collection ids: platform question 5
+maintenance:
+  feed: null                     # no machine-readable feed known yet (question for the platform team)
+  notices: []                    # typed in by SIH from the announcement emails
+approvals: {max_gpus: 1, max_gpu_hours: 8, higher_max_gpus: 4, higher_max_gpu_hours: 50}
+retention_days: 90
+docs:
+  # Inferred from the onboarding guide's _quarto.yml; check before relying on them
+  guide: https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/
+  long_jobs: https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/notebooks/long_jobs_and_gpu_time.md
+  data_transfer: https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/notebooks/data_transfer.html
+support: null                    # support form URL, to fill in
+# Domain packs (fields of research) suggested to Apollo's users: shown by `hpcnav site add`,
+# never switched on for anyone. Each researcher turns their own on: hpcnav domain on NAME
+domains_suggested: [bioinformatics]

@@ -1,0 +1,24 @@
+# A batch of ColabFold structure predictions, one per sequence in a FASTA file.
+#
+# By default colabfold_batch sends each sequence to the public ColabFold MSA server to build its
+# alignment. Don't do that with unpublished or restricted sequences: build the alignments
+# yourself (colabfold_search with local databases) or use --msa-mode single_sequence.
+# Keep sample or protein names out of the job name: they show in lists and alerts.
+#
+# Edit the input, output and GPU, then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: structure-batch
+command: [bash, -c, "colabfold_batch --num-models 5 sequences.fasta predictions/"]
+workdir: $WORKDIR/my-structures
+env:
+  XDG_CACHE_HOME: $WORKDIR/.cache       # the model weights, downloaded once, on shared storage
+gpu: 0.5                  # whether a fraction is enough is to be measured; try it first
+cpu: 8
+memory: 32G
+expected_hours: 4
+# No idle_minutes: the GPU waits while the MSA server builds alignments, which can take long.
+labels:
+  tool: colabfold
+extensions:
+  runai:
+    image: ghcr.io/sokrypton/colabfold:1.6.2-cuda12

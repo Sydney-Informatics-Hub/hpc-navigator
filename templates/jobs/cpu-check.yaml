@@ -1,0 +1,15 @@
+# A short CPU-only job: check your folder, image and Python packages before a GPU job.
+#
+# Where CPU-only jobs are free (Apollo's are), this costs nothing against your allocation.
+# Edit the command, then: hpcnav submit THIS-FILE --reason "why this job"
+schema: hpcnav.jobspec/1
+name: cpu-check
+command: [bash, -c, "pwd; nproc; python3 -c 'import sys; print(sys.version)'; ls"]
+workdir: $WORKDIR
+gpu: 0
+cpu: 1
+memory: 4G
+expected_hours: 0.25
+extensions:
+  runai:
+    image: nvcr.io/nvidia/pytorch:25.06-py3

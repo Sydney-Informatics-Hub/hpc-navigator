@@ -1,0 +1,48 @@
+# Builds hpcnav and hpcnav-job and publishes them to PyPI when a GitHub release is published.
+# Trusted publishing, no tokens: on PyPI each project (hpcnav, hpcnav-job) needs a trusted
+# publisher with owner Sydney-Informatics-Hub, repository hpc-navigator, workflow release.yml
+# and environment pypi. The release's tag must match the packages' version (v0.1.0 for 0.1.0).
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: The tag matches both packages' version
+        run: |
+          want="${GITHUB_REF_NAME#v}"
+          for f in packages/hpcnav/src/hpcnav/__init__.py packages/hpcnav-job/src/hpcnav_job/__init__.py; do
+            grep -q "^__version__ = \"$want\"$" "$f" || { echo "::error::$f is not at $want"; exit 1; }
+          done
+      - run: bash tools/build_release.sh "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/hpcnav/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

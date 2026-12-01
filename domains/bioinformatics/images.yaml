@@ -1,0 +1,32 @@
+# Suggested container images for the field's tools. Tags as listed by each registry on
+# 2026-10-26; not yet tested on Apollo (the tested image catalogue comes in Stage 3).
+- id: image-nextflow
+  tool: Nextflow
+  image: nextflow/nextflow:26.10.3
+  about: Nextflow itself; a pipeline's tools must be added (or use -profile conda)
+  source: {tag: docs, url: "https://hub.docker.com/r/nextflow/nextflow"}
+- id: image-dorado
+  tool: Dorado
+  image: ontresearch/dorado:sha9809639e07a927bcc0f584dadd5e59674cf59f3f
+  about: Oxford Nanopore's basecaller, on a GPU
+  source: {tag: docs, url: "https://hub.docker.com/r/ontresearch/dorado"}
+- id: image-alphafold3
+  tool: AlphaFold3
+  image: sydneyinformaticshub/alphafold3:v3.0.2-20260604
+  about: AlphaFold3 as the onboarding guide runs it, without weights (they carry their own licence terms)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md"}
+- id: image-colabfold
+  tool: ColabFold
+  image: ghcr.io/sokrypton/colabfold:1.6.2-cuda12
+  about: ColabFold's structure prediction (AlphaFold2 with fast alignments)
+  source: {tag: docs, url: "https://github.com/sokrypton/ColabFold/pkgs/container/colabfold"}
+- id: image-parabricks
+  tool: Parabricks
+  image: nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1
+  about: NVIDIA's GPU versions of alignment and variant calling (BWA-MEM, GATK)
+  source: {tag: docs, url: "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/clara/containers/clara-parabricks"}
+- id: image-pytorch
+  tool: scvi-tools
+  image: nvcr.io/nvidia/pytorch:25.06-py3
+  about: NVIDIA's PyTorch image; install scvi-tools in it for the run
+  source: {tag: docs, url: "https://docs.scvi-tools.org/en/stable/installation.html"}

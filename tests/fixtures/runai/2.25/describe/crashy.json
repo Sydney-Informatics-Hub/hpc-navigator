@@ -1,0 +1,104 @@
+{
+ "general": {
+  "name": "crashy",
+  "phase": "Running",
+  "phaseMessage": null,
+  "createdAt": "2026-10-14T08:39:50Z",
+  "updatedAt": "2026-10-14T08:59:00Z",
+  "project": "test-proj",
+  "submittedBy": "user@example.org",
+  "type": "Training"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 1
+   },
+   "cpuCores": {
+    "requested": 8
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "64G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 1,
+   "cpuCores": 8,
+   "gpuMemory": "",
+   "cpuMemory": "64G"
+  }
+ },
+ "podsInfo": {
+  "pods": [
+   {
+    "name": "crashy-0-0",
+    "k8sPhase": "Error",
+    "nodeName": "node-b",
+    "completedAt": "2026-10-14T08:41:00Z"
+   },
+   {
+    "name": "crashy-0-1",
+    "k8sPhase": "Error",
+    "nodeName": "node-b",
+    "completedAt": "2026-10-14T08:46:00Z"
+   },
+   {
+    "name": "crashy-0-2",
+    "k8sPhase": "Running",
+    "nodeName": "node-b"
+   }
+  ]
+ },
+ "events": [
+  {
+   "createdAt": "2026-10-14T08:40:00Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/crashy-0-0 to node node-b at node-pool default"
+  },
+  {
+   "createdAt": "2026-10-14T08:40:00Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-b"
+  },
+  {
+   "createdAt": "2026-10-14T08:40:30Z",
+   "reason": "Started",
+   "message": "Started container crashy"
+  },
+  {
+   "createdAt": "2026-10-14T08:45:00Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/crashy-0-1 to node node-b at node-pool default"
+  },
+  {
+   "createdAt": "2026-10-14T08:45:00Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-b"
+  },
+  {
+   "createdAt": "2026-10-14T08:45:30Z",
+   "reason": "Started",
+   "message": "Started container crashy"
+  },
+  {
+   "createdAt": "2026-10-14T08:50:00Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/crashy-0-2 to node node-b at node-pool default"
+  },
+  {
+   "createdAt": "2026-10-14T08:50:00Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-b"
+  },
+  {
+   "createdAt": "2026-10-14T08:50:30Z",
+   "reason": "Started",
+   "message": "Started container crashy"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# Scheduler commands that only read, allowed in agent settings without asking: {id, pattern,
+# prefixes, why, source}. Only docs, observed or confirmed sources become allow rules.
+[]

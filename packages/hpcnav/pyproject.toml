@@ -1,0 +1,83 @@
+[project]
+name = "hpcnav"
+dynamic = ["version"]
+description = "Let your AI agent run your GPU cluster jobs, with you in charge: tested commands, enforced rules, a record of every action, and approvals only you can give"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Sydney Informatics Hub, The University of Sydney" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: System :: Distributed Computing",
+]
+keywords = ["hpc", "gpu", "research computing", "ai agents", "run:ai", "scheduler"]
+dependencies = [
+    "click>=8.1",
+    "fastapi>=0.115",
+    "jsonschema>=4.21",
+    "packaging>=23",
+    "pydantic>=2.7",
+    "PyYAML>=6",
+    "referencing>=0.31",
+    "uvicorn>=0.30",
+    # the approval dialog: Touch ID or the account password on macOS, Windows Hello on
+    # Windows (Linux needs no package: hpcnav.approval)
+    "pyobjc-framework-LocalAuthentication>=10; sys_platform == 'darwin'",
+    "winrt-runtime>=2; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=2; sys_platform == 'win32'",
+    "winrt-Windows.Security.Credentials.UI>=2; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://sydney-informatics-hub.github.io/hpc-navigator/"
+Source = "https://github.com/Sydney-Informatics-Hub/hpc-navigator"
+Issues = "https://github.com/Sydney-Informatics-Hub/hpc-navigator/issues"
+
+[project.scripts]
+hpcnav = "hpcnav.cli:main"
+
+# Adapters are found by name through entry points, never imported by core (§5A.4)
+[project.entry-points."hpcnav.adapters"]
+fake = "hpcnav.adapters.fake:FakeAdapter"
+none = "hpcnav.adapters.none:NoneAdapter"
+runai = "hpcnav.adapters.runai:RunaiAdapter"
+
+# What `hpcnav site probe` runs for each scheduler family; data, found by name (§5B.4)
+[project.entry-points."hpcnav.probes"]
+pbs = "hpcnav.adapters.probes.pbs"
+runai = "hpcnav.adapters.probes.runai"
+slurm = "hpcnav.adapters.probes.slurm"
+
+[project.entry-points."hpcnav.transfer_routes"]
+globus = "hpcnav.mover.routes:Globus"
+in_pod_download = "hpcnav.mover.routes:InPodDownload"
+sftp = "hpcnav.mover.routes:Sftp"
+
+[project.entry-points."hpcnav.progress_readers"]
+dorado_summary = "hpcnav.readers.dorado:READER"
+nextflow_trace = "hpcnav.readers.nextflow:READER"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/hpcnav/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hpcnav"]
+
+# The repository's schema/, sites/, institutions/, domains/ and agent-guide/ folders and the built web pages ship
+# inside the wheel (hatch_build.py). In a source checkout hpcnav.resources finds them in the
+# repository instead.
+[tool.hatch.build.hooks.custom]

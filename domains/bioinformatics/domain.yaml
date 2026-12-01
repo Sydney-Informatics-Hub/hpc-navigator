@@ -1,0 +1,31 @@
+# The bioinformatics domain pack (WP2.8): see README.md. Turn it on for yourself with
+# `hpcnav domain on bioinformatics`; it adds knowledge and starting points, never rules.
+schema: hpcnav.domain/1
+name: bioinformatics
+title: Bioinformatics
+about: >-
+  Pipelines, basecalling, structure prediction and single-cell work: templates, tool profiles,
+  known errors, progress from Nextflow and Dorado files, a glossary and suggested images.
+owners:
+  - name: Sydney Informatics Hub
+    contact: https://github.com/Sydney-Informatics-Hub/hpc-navigator
+plugin_api: 1
+templates:
+  - name: nextflow-local
+    about: A Nextflow pipeline inside one job, with its local executor
+    source: {tag: docs, url: "https://www.nextflow.io/docs/latest/executor.html", note: "local executor; whether pipelines may submit their own jobs on Apollo is unverified"}
+  - name: dorado-basecalling
+    about: Basecall POD5 files with Dorado on one GPU, then write the sequencing summary
+    source: {tag: docs, url: "https://github.com/nanoporetech/dorado"}
+  - name: alphafold3-align
+    about: AlphaFold3 step 1, the database search (CPU only, free on Apollo)
+    source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Step 4"}
+  - name: alphafold3-predict
+    about: AlphaFold3 step 2, the structure prediction, on a tenth of a GPU
+    source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Step 5"}
+  - name: colabfold-batch
+    about: A batch of ColabFold structure predictions from a FASTA file
+    source: {tag: docs, url: "https://github.com/sokrypton/ColabFold"}
+  - name: scvi-tools
+    about: Integrate single-cell data with scvi-tools on a GPU fraction
+    source: {tag: docs, url: "https://docs.scvi-tools.org/en/stable/installation.html"}

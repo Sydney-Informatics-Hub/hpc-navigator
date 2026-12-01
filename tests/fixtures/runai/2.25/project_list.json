@@ -1,0 +1,319 @@
+{
+ "projects": [
+  {
+   "clusterId": "00000000-0000-4000-8000-00000000c000",
+   "createdAt": "2025-10-29T10:27:53Z",
+   "createdBy": "cluster-admin",
+   "description": "",
+   "effective": {
+    "defaultNodePools": [
+     "default"
+    ],
+    "nodeTypes": {},
+    "schedulingRules": {
+     "interactiveJobMaxIdleDurationSeconds": 21600,
+     "interactiveJobPreemptIdleDurationSeconds": 21600,
+     "trainingJobMaxIdleDurationSeconds": 21600
+    }
+   },
+   "enforceRunaiScheduler": false,
+   "id": "1001",
+   "name": "test-proj",
+   "nodeTypes": {},
+   "overtimeData": {
+    "range24hData": {
+     "averageGpuAllocation": 2.1,
+     "averageGpuMemoryUtilization": 61.2,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    },
+    "range30dData": {
+     "averageGpuAllocation": 1.2,
+     "averageGpuMemoryUtilization": 55.4,
+     "averageGpuUtilization": 35.1,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    },
+    "range7dData": {
+     "averageGpuAllocation": 1.6,
+     "averageGpuMemoryUtilization": 58.0,
+     "averageGpuUtilization": 42.5,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    }
+   },
+   "parent": {
+    "id": "100",
+    "name": "default"
+   },
+   "parentId": "100",
+   "requestedNamespace": "",
+   "resources": [
+    {
+     "gpu": {
+      "deserved": 8,
+      "limit": 8,
+      "overQuotaWeight": 8
+     },
+     "nodePool": {
+      "id": "1",
+      "name": "default"
+     },
+     "priority": "MediumLow",
+     "rank": "MediumLow"
+    }
+   ],
+   "schedulingRules": {
+    "interactiveJobMaxIdleDurationSeconds": 21600,
+    "interactiveJobPreemptIdleDurationSeconds": 21600,
+    "trainingJobMaxIdleDurationSeconds": 21600
+   },
+   "status": {
+    "additionalStatusData": {
+     "conditions": [
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "NamespaceReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "RoleBindingsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "ServiceMonitorReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "SecretsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "PvcsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2026-03-26T04:57:18Z",
+       "status": "True",
+       "type": "QueuesReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2026-03-19T03:06:33Z",
+       "status": "True",
+       "type": "ConfigMapsReady"
+      }
+     ]
+    },
+    "namespace": "runai-test-proj",
+    "nodePoolQuotaStatuses": [
+     {
+      "allocated": {
+       "cpu": 6500,
+       "memory": 48000.0,
+       "gpu": 2.5
+      },
+      "allocatedNonPreemptible": {
+       "cpu": 6500,
+       "memory": 48000.0,
+       "gpu": 2.5
+      },
+      "nodePoolId": "1",
+      "nodePoolName": "default",
+      "requested": {
+       "cpu": 6500,
+       "memory": 48000.0,
+       "gpu": 2.5
+      }
+     }
+    ],
+    "phase": "Ready",
+    "phaseMessage": "",
+    "quotaStatus": {
+     "allocated": {
+      "cpu": 6500,
+      "memory": 48000.0,
+      "gpu": 3.5
+     },
+     "allocatedNonPreemptible": {
+      "cpu": 6500,
+      "memory": 48000.0,
+      "gpu": 3.5
+     },
+     "requested": {
+      "cpu": 6500,
+      "memory": 48000.0,
+      "gpu": 3.5
+     }
+    }
+   },
+   "totalResources": {
+    "gpuQuota": 8
+   },
+   "updatedAt": "2026-05-11T05:19:06Z"
+  },
+  {
+   "clusterId": "00000000-0000-4000-8000-00000000c000",
+   "createdAt": "2025-10-29T10:27:53Z",
+   "createdBy": "cluster-admin",
+   "description": "",
+   "effective": {
+    "defaultNodePools": [
+     "default"
+    ],
+    "nodeTypes": {},
+    "schedulingRules": {
+     "interactiveJobMaxIdleDurationSeconds": 21600,
+     "interactiveJobPreemptIdleDurationSeconds": 21600,
+     "trainingJobMaxIdleDurationSeconds": 21600
+    }
+   },
+   "enforceRunaiScheduler": false,
+   "id": "1002",
+   "name": "other-proj",
+   "nodeTypes": {},
+   "overtimeData": {
+    "range24hData": {
+     "averageGpuAllocation": 0,
+     "averageGpuMemoryUtilization": 0,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    },
+    "range30dData": {
+     "averageGpuAllocation": 0.1,
+     "averageGpuMemoryUtilization": 10.0,
+     "averageGpuUtilization": 3.0,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    },
+    "range7dData": {
+     "averageGpuAllocation": 0,
+     "averageGpuMemoryUtilization": 0,
+     "averageGpuUtilization": 0,
+     "updatedAt": "2026-10-14T06:00:00Z"
+    }
+   },
+   "parent": {
+    "id": "100",
+    "name": "default"
+   },
+   "parentId": "100",
+   "requestedNamespace": "",
+   "resources": [
+    {
+     "gpu": {
+      "deserved": 4,
+      "limit": 4,
+      "overQuotaWeight": 4
+     },
+     "nodePool": {
+      "id": "1",
+      "name": "default"
+     },
+     "priority": "MediumLow",
+     "rank": "MediumLow"
+    }
+   ],
+   "schedulingRules": {
+    "interactiveJobMaxIdleDurationSeconds": 21600,
+    "interactiveJobPreemptIdleDurationSeconds": 21600,
+    "trainingJobMaxIdleDurationSeconds": 21600
+   },
+   "status": {
+    "additionalStatusData": {
+     "conditions": [
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "NamespaceReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "RoleBindingsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "ServiceMonitorReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "SecretsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2025-10-29T10:27:58Z",
+       "status": "True",
+       "type": "PvcsReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2026-03-26T04:57:18Z",
+       "status": "True",
+       "type": "QueuesReady"
+      },
+      {
+       "lastProbeTime": null,
+       "lastTransitionTime": "2026-03-19T03:06:33Z",
+       "status": "True",
+       "type": "ConfigMapsReady"
+      }
+     ]
+    },
+    "namespace": "runai-other-proj",
+    "nodePoolQuotaStatuses": [
+     {
+      "allocated": {
+       "cpu": 0,
+       "memory": 0.0
+      },
+      "allocatedNonPreemptible": {
+       "cpu": 0,
+       "memory": 0.0
+      },
+      "nodePoolId": "1",
+      "nodePoolName": "default",
+      "requested": {
+       "cpu": 0,
+       "memory": 0.0
+      }
+     }
+    ],
+    "phase": "Ready",
+    "phaseMessage": "",
+    "quotaStatus": {
+     "allocated": {
+      "cpu": 0,
+      "memory": 0.0,
+      "gpu": 1
+     },
+     "allocatedNonPreemptible": {
+      "cpu": 0,
+      "memory": 0.0,
+      "gpu": 1
+     },
+     "requested": {
+      "cpu": 0,
+      "memory": 0.0,
+      "gpu": 1
+     }
+    }
+   },
+   "totalResources": {
+    "gpuQuota": 4
+   },
+   "updatedAt": "2026-05-11T05:19:06Z"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# Hover definitions on the dashboard for the field's terms, in plain words.
+- id: pod5
+  word: POD5
+  definition: The file format Oxford Nanopore sequencers write the raw signal in; basecalling turns it into reads.
+  source: {tag: docs, url: "https://github.com/nanoporetech/pod5-file-format"}
+- id: basecalling
+  word: basecalling
+  forms: [basecalled, basecall]
+  definition: Turning a sequencer's raw signal into DNA or RNA letters (reads). Dorado does it on a GPU.
+  source: {tag: docs, url: "https://github.com/nanoporetech/dorado"}
+- id: fastq
+  word: FASTQ
+  definition: A text file of reads, each with its letters and a quality score per letter.
+  source: {tag: docs, url: "https://en.wikipedia.org/wiki/FASTQ_format"}
+- id: bam
+  word: BAM
+  definition: A compressed file of reads, usually aligned to a reference genome.
+  source: {tag: docs, url: "https://samtools.github.io/hts-specs/SAMv1.pdf"}
+- id: msa
+  word: MSA
+  forms: [multiple sequence alignment]
+  definition: A multiple sequence alignment, related sequences lined up with yours. Structure prediction uses it, and building it needs no GPU.
+  source: {tag: docs, url: "https://github.com/sokrypton/ColabFold"}
+- id: plddt
+  word: pLDDT
+  definition: A structure prediction's confidence for each residue, from 0 to 100; higher is more reliable.
+  source: {tag: docs, url: "https://github.com/google-deepmind/alphafold3/blob/main/docs/output.md"}
+- id: nf-core
+  word: nf-core
+  definition: A community collection of tested Nextflow pipelines, such as rnaseq and sarek.
+  source: {tag: docs, url: "https://nf-co.re/docs/usage/getting_started/introduction"}
+- id: trace-file
+  word: trace file
+  definition: The table Nextflow writes with one line per finished task; HPC Navigator reads it for progress per sample.
+  source: {tag: docs, url: "https://www.nextflow.io/docs/latest/reports.html"}

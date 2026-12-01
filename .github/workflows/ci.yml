@@ -1,0 +1,68 @@
+# Lint, type-check, unit and contract tests. No network access to any cluster, no credentials.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - name: Core stays scheduler-neutral (§5B.3)
+        run: uv run python tools/check_core_neutral.py
+      - run: uv run pytest
+
+  hpcnav-job-oldest-python:
+    # hpcnav-job runs inside researchers' own images, so it must work on Python 3.9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          uv venv -p 3.9 /tmp/py39
+          uv pip install --python /tmp/py39/bin/python ./packages/hpcnav-job pytest
+          /tmp/py39/bin/python -m pytest packages/hpcnav-job/tests -p no:cacheprovider
+      - name: hpcnav-run hands over to Python 3.9
+        run: |
+          HPCNAV_PYTHON=/tmp/py39/bin/python HPCNAV_EVENTS_DIR=/tmp/events HOSTNAME=ci-0-0 \
+            bash wrappers/hpcnav-run -- sh -c 'echo hello'
+          test -s /tmp/events/ci/ci-0-0.jsonl
+          grep -q '"kind":"job.record"' /tmp/events/ci/ci-0-0.jsonl
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # The browser tests run the real dashboard on the demo cluster, so they need Python too
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+        working-directory: .
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test

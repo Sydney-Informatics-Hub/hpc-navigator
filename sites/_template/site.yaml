@@ -1,0 +1,36 @@
+# HPC Navigator site config template. `hpcnav site new NAME --scheduler FAMILY` copies this
+# folder and fills in the lines marked "set by site new". Replace every <...> left and fill in
+# the rest from the site's documentation; questions.md lists what only the site knows.
+schema: hpcnav.site/1
+site: <name>                     # lowercase, digits, - and _; the folder name (set by site new)
+display_name: <Cluster name, Institution>   # set by site new
+command_alias: null              # optional: a name for the command, e.g. "mycluster doctor"
+trust:
+  label: draft                   # draft until a person reviews it
+  verified: null
+scheduler:
+  type: <family>                 # an adapter under the hpcnav.adapters entry point; "none" if there is none yet (set by site new)
+  version: null                  # expected version; the adapter detects the real one
+  connection: <local_cli|ssh|rest|none>   # set by site new
+  cli_paths: []                  # extra folders holding the scheduler's commands
+  ssh: null                      # {host, user, port, persist} for connection: ssh
+  projects: []                   # scheduler projects or accounts to watch, if it has them
+  api_base: null
+  free_cpu_jobs: false           # true only if the site says CPU jobs are free
+runtime:
+  containers: docker             # docker | apptainer | modules
+  gpu_sharing: whole             # fraction | mig | whole
+  driver: null
+gpu_types: []                    # [{name, memory_gb, cost_per_gpu_hour}]
+storage:
+  workdir_env: null
+  mount_env: null
+  events_dir: "$HOME/.hpcnav/events"   # where jobs write their event files
+transfer_routes: []
+maintenance:
+  feed: null
+  notices: []
+approvals: {max_gpus: 1, max_gpu_hours: 8, higher_max_gpus: 4, higher_max_gpu_hours: 50}
+retention_days: 90
+docs: {}
+support: null

@@ -1,0 +1,202 @@
+{
+  "$defs": {
+    "Owner": {
+      "additionalProperties": false,
+      "properties": {
+        "contact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Owner",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "tag": {
+          "enum": [
+            "docs",
+            "observed",
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "TemplateEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "name": {
+          "description": "The file templates/<name>.yaml",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "source"
+      ],
+      "title": "TemplateEntry",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hpcnav:domain:1:domain",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "``domain.yaml``.",
+  "properties": {
+    "about": {
+      "description": "What the domain covers, in one or two sentences",
+      "title": "About",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z][a-z0-9-]{1,40}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "owners": {
+      "items": {
+        "$ref": "#/$defs/Owner"
+      },
+      "minItems": 1,
+      "title": "Owners",
+      "type": "array"
+    },
+    "plugin_api": {
+      "title": "Plugin Api",
+      "type": "integer"
+    },
+    "schema": {
+      "const": "hpcnav.domain/1",
+      "default": "hpcnav.domain/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "templates": {
+      "items": {
+        "$ref": "#/$defs/TemplateEntry"
+      },
+      "title": "Templates",
+      "type": "array"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "title",
+    "about",
+    "owners",
+    "plugin_api"
+  ],
+  "title": "DomainInfo",
+  "type": "object"
+}

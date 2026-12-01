@@ -1,0 +1,62 @@
+{
+  "errors": [],
+  "sites": [
+    {
+      "checked_at": "2026-11-05T02:50:29.875Z",
+      "checks": [
+        {
+          "check": "trust",
+          "fix": null,
+          "message": "draft: not reviewed by a person yet",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.874Z"
+        },
+        {
+          "check": "site-config",
+          "fix": null,
+          "message": "demo: fake via local_cli",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.874Z"
+        },
+        {
+          "check": "adapter",
+          "fix": null,
+          "message": "'fake' (plugin API 1) from hpcnav 0.0.1",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.875Z"
+        },
+        {
+          "check": "scheduler-version",
+          "fix": null,
+          "message": "23.11.4 (dialect 23.11)",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.875Z"
+        },
+        {
+          "check": "access",
+          "fix": null,
+          "message": "10 jobs visible",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.875Z"
+        },
+        {
+          "check": "cluster-changes",
+          "fix": null,
+          "message": "every field and state understood (10 jobs read)",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.875Z"
+        },
+        {
+          "check": "environments",
+          "fix": null,
+          "message": "none registered",
+          "status": "pass",
+          "time": "2026-11-05T02:50:29.875Z"
+        }
+      ],
+      "display_name": "Demo cluster",
+      "site": "demo",
+      "worst": "pass"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+# Dialect for the fake adapter's Slurm-shaped stub (slurm_stub.py), imitating Slurm 23.11.
+# A dialect holds everything that changes between scheduler versions as data (§5B.2):
+# command templates ({placeholders} become single argv items, never shell text), where the
+# adapter finds each field, how raw states map to neutral ones, and plain-words reasons.
+name: "23.11"
+versions: ">=23.11,<24.0"
+
+commands:
+  queue:      [squeue, --json]
+  queue_for:  [squeue, --json, -A, "{project}"]
+  accounting: [sacct, --json, -X, -S, "{since}"]
+  one_job:    [sacct, --json, -j, "{job}"]
+  show_job:   [scontrol, show, job, "{job}", --json]
+  log_tail:   [tail, -n, "{tail}", "{path}"]
+  log_all:    [cat, "{path}"]
+  cancel:     [scancel, "{job}"]
+  submit:     [sbatch, --parsable]
+  gpu_sample: [srun, --overlap, --jobid, "{job}", nvidia-smi,
+               "--query-gpu=utilization.gpu,memory.used,memory.total,power.draw",
+               "--format=csv,noheader,nounits"]
+  check:      [bash, -c, "{script}"]
+  disk_free:  [df, -kP, "{path}"]
+  disk_used:  [du, -sk, "{path}"]
+  gpu_limits: [sacctmgr, -nP, show, assoc, "format=account,grptres"]
+
+fields:
+  # sacct --json
+  jobs: jobs
+  id: job_id
+  name: name
+  user: user
+  project: account
+  state: state.current[0]
+  reason: state.reason
+  node: nodes
+  submitted: time.submission
+  started: time.start
+  ended: time.end
+  elapsed: time.elapsed
+  requested: tres.requested
+  allocated: tres.allocated
+  exit_code: exit_code.return_code
+  restarts: restart_cnt
+  steps: steps
+  # squeue --json
+  queue_reason: state_reason
+  queue_restarts: restart_cnt
+  # scontrol show job --json
+  stdout: jobs[0].standard_output
+
+states:
+  PENDING: waiting
+  CONFIGURING: starting
+  RUNNING: running
+  COMPLETING: running
+  COMPLETED: finished
+  FAILED: failed
+  NODE_FAIL: failed
+  OUT_OF_MEMORY: failed
+  TIMEOUT: failed
+  CANCELLED: stopped
+  PREEMPTED: paused
+  SUSPENDED: suspended
+  REQUEUED: restarting
+
+waiting_reasons:
+  Resources: "Waiting for {gpu}: none is free right now"
+  Priority: "Waiting: other jobs are ahead in the queue"
+  QOSMaxGRESPerUser: "Waiting: you are at your GPU limit; it starts when one of your jobs ends"
+  AssocGrpGRES: "Waiting: your project has reached its GPU quota"
+  BeginTime: "Waiting for its start time"
+  Dependency: "Waiting for another job to finish first"
+
+state_notes:
+  TIMEOUT: "it reached its time limit"
+  OUT_OF_MEMORY: "it ran out of memory"
+  NODE_FAIL: "its node failed"
+
+capabilities:
+  has_walltime: true

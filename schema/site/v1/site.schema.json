@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:site:1",
+  "title": "HPC Navigator site config, version 1",
+  "description": "One site (cluster): its scheduler, how to reach it, GPU types, storage, limits and links. Lives in sites/<name>/site.yaml as a template and in ~/.hpcnav/sites/<name>.yaml as the user's copy. Unknown top-level keys are kept with a warning, so a newer config still loads.",
+  "type": "object",
+  "required": ["schema", "site", "display_name", "scheduler"],
+  "properties": {
+    "schema": {"const": "hpcnav.site/1"},
+    "site": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "Short name; also the file name"},
+    "display_name": {"type": "string"},
+    "command_alias": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]*$", "description": "Site name for the command, e.g. 'apollo' so that 'apollo doctor' runs 'hpcnav doctor --site apollo'"},
+    "trust": {
+      "type": "object",
+      "properties": {
+        "label": {"enum": ["draft", "community", "verified"], "description": "'stale' is worked out by doctor, never written here"},
+        "verified": {
+          "type": ["object", "null"],
+          "required": ["date", "by", "platform"],
+          "properties": {"date": {"type": "string", "format": "date"}, "by": {"type": "string"}, "platform": {"type": "string"}}
+        }
+      },
+      "additionalProperties": false
+    },
+    "scheduler": {
+      "type": "object",
+      "required": ["type", "connection"],
+      "properties": {
+        "type": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "Adapter family, registered under the hpcnav.adapters entry point"},
+        "version": {"type": ["string", "null"], "description": "Expected version; the adapter detects the real one"},
+        "connection": {"enum": ["local_cli", "ssh", "rest", "none"]},
+        "cli_paths": {"type": "array", "items": {"type": "string"}, "description": "Extra folders to look in for the scheduler's commands, since an agent app may run commands with a minimal PATH"},
+        "ssh": {
+          "type": ["object", "null"],
+          "required": ["host"],
+          "properties": {
+            "host": {"type": "string"},
+            "user": {"type": ["string", "null"]},
+            "port": {"type": ["integer", "null"], "minimum": 1, "maximum": 65535},
+            "persist": {"type": "string", "pattern": "^[0-9]+[smhd]?$", "default": "4h"}
+          },
+          "additionalProperties": false
+        },
+        "projects": {"type": "array", "items": {"type": "string"}, "description": "The scheduler projects or accounts to watch, for schedulers that have them"},
+        "api_base": {"type": ["string", "null"]},
+        "free_cpu_jobs": {"type": "boolean", "default": false},
+        "check_image": {"type": ["string", "null"], "description": "Container image for throwaway CPU check jobs; it needs bash and python3"}
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "containers": {"enum": ["docker", "apptainer", "modules"]},
+        "gpu_sharing": {"enum": ["fraction", "mig", "whole"]},
+        "driver": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "gpu_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string"},
+          "memory_gb": {"type": ["number", "null"], "minimum": 0},
+          "cost_per_gpu_hour": {"type": ["number", "null"], "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "gpu_presets": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}, "description": "Named GPU amounts a job spec may use instead of a number"},
+    "storage": {
+      "type": "object",
+      "properties": {
+        "workdir_env": {"type": ["string", "null"]},
+        "mount_env": {"type": ["string", "null"]},
+        "events_dir": {"type": "string", "description": "Where jobs write their event files; may use $VARIABLES set inside the job"},
+        "claim": {"type": ["string", "null"], "description": "The shared storage's claim name, mounted into throwaway check jobs (Run:ai: runai pvc list -p PROJECT)"},
+        "mount": {"type": ["string", "null"], "description": "Where that storage is mounted in jobs (the value of mount_env)"},
+        "workdir": {"type": ["string", "null"], "description": "Your own folder on it (the value of workdir_env); fills $WORKDIR in events_dir"}
+      },
+      "additionalProperties": false
+    },
+    "transfer_routes": {"type": "array", "items": {"type": "string"}},
+    "transfer": {
+      "type": "object",
+      "description": "What the data mover needs (WP2.3): the remote stores it may copy from and to, and where sftp commands are typed",
+      "properties": {
+        "remotes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "host": {"type": ["string", "null"], "description": "Its sftp host; null until you fill it in"},
+              "roots": {"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Paths a transfer may use there; anything else is refused"},
+              "user": {"type": ["string", "null"], "description": "Your user name there (never a password)"},
+              "about": {"type": ["string", "null"]}
+            },
+            "required": ["roots"],
+            "additionalProperties": false
+          }
+        },
+        "workspace": {"type": ["string", "null"], "description": "The CPU workspace (template) where sftp commands are typed"},
+        "globus": {
+          "type": "object",
+          "properties": {"collections": {"type": "object", "additionalProperties": {"type": "string"}}},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "maintenance": {
+      "type": "object",
+      "properties": {
+        "feed": {"type": ["string", "null"]},
+        "notices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "text"],
+            "properties": {
+              "type": {"enum": ["maintenance", "incident", "info"]},
+              "starts": {"type": ["string", "null"]},
+              "ends": {"type": ["string", "null"]},
+              "text": {"type": "string"},
+              "url": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "approvals": {
+      "type": "object",
+      "properties": {
+        "max_gpus": {"type": "number", "minimum": 0},
+        "max_gpu_hours": {"type": "number", "minimum": 0},
+        "higher_max_gpus": {"type": "number", "minimum": 0},
+        "higher_max_gpu_hours": {"type": "number", "minimum": 0},
+        "max_agent_submissions_per_hour": {"type": "integer", "minimum": 0},
+        "max_agent_gpu_jobs": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "retention_days": {"type": "integer", "minimum": 1},
+    "allocation": {
+      "type": "object",
+      "description": "The project's GPU allocation for the current period, if known; it drives the forecast",
+      "properties": {
+        "gpu_hours": {"type": ["number", "null"], "minimum": 0},
+        "period_start": {"type": ["string", "null"], "format": "date"},
+        "period_end": {"type": ["string", "null"], "format": "date"},
+        "note": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "docs": {"type": "object", "additionalProperties": {"type": ["string", "null"]}},
+    "support": {"type": ["string", "null"]},
+    "branding": {
+      "type": "object",
+      "properties": {"logo": {"type": ["string", "null"]}, "colour": {"type": ["string", "null"]}},
+      "additionalProperties": false
+    },
+    "domains_suggested": {
+      "type": "array",
+      "description": "Domain packs (fields of research) this site suggests to its users, shown by hpcnav site add; never switched on for them",
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$"},
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": true
+}

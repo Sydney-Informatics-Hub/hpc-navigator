@@ -1,0 +1,80 @@
+- id: backoff-limit-ignored
+  behaviour: "`--backoff-limit 0` doesn't stop a failed pod being re-created; each re-creation holds the GPU (5 re-creations seen)"
+  evidence: P1
+  what_to_do: Run every job under hpcnav-run, which logs the real exit code and exits 0, and stops after 3 starts
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24, driver 550", note: "re-check on 2.25"}
+- id: stuck-container-creating
+  behaviour: A pod can sit in ContainerCreating past --pod-running-timeout with its GPU allocated (11 min seen)
+  evidence: P2
+  what_to_do: Watch start-up; at 3 min report the node and suggest resubmitting with --exclude-node
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24, driver 550", note: "re-check on 2.25"}
+- id: whoami-cached-token
+  behaviour: "`runai whoami` succeeds from a cached token with the VPN down; only a real call or a DNS lookup of the control plane shows it"
+  evidence: P3
+  what_to_do: Check connectivity with a real call (project list), never whoami alone
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24, driver 550"}
+- id: logs-not-ready
+  behaviour: "`logs` returns 'not ready to stream' for a few seconds after a job completes"
+  evidence: P4
+  what_to_do: Retry 6 times, 5 s apart
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24", note: "also 2026-09-30"}
+- id: logs-lost-on-recreate
+  behaviour: "Logs of re-created, deleted or stopped (suspended) workloads can't be read: Run:ai reads a log from the pod, and these have none (\"pod not found\")"
+  evidence: P5
+  what_to_do: Copy stdout and stderr to a log on the PVC (hpcnav-run does); read or keep what you need from a job's log before stopping it
+  source: {tag: observed, date: "2026-11-06", platform: "Run:ai 2.25", note: "stopped jobs stoptest-1658 and -1701; re-created and deleted pods first seen 2026-10-01"}
+- id: small-shm
+  behaviour: /dev/shm is 64 MB without --large-shm
+  evidence: P6
+  what_to_do: Add --large-shm when data loaders are used
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24", note: "64 MB vs 2 TB measured 2026-09-29; DataLoader crash 2026-10-01"}
+- id: nproc-shows-node
+  behaviour: nproc shows 224 in an 8-core pod; there is no CPU quota
+  evidence: P7
+  what_to_do: Set OMP_NUM_THREADS and friends to the requested cores
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24, driver 550"}
+- id: cpu-workspace-pending
+  behaviour: CPU workspaces can stay Pending while trainings start
+  evidence: P8
+  what_to_do: Don't make anything depend on a workspace starting
+  source: {tag: observed, date: "2026-09-30", platform: "Run:ai 2.24", note: "observed once"}
+- id: sigterm-to-bash
+  behaviour: "A stop's SIGTERM reaches only a job's first process. When bash can't hand its last command over (a pipe, a command after it, a trap), bash stays PID 1 and the program never gets the signal, so its checkpoint never runs; with `bash -c \"cd ... && python ...\"` bash hands over and Python gets it (checked 2026-11-06)"
+  evidence: P10
+  what_to_do: "exec the last step, or trap and forward TERM (hpcnav-run does); to stop a running job a shell runs, hpcnav stop checks and offers --let-it-save"
+  source: {tag: observed, date: "2026-11-06", platform: "Run:ai 2.25", note: "three CPU jobs: bash hands over after &&, stays PID 1 with a command after Python; first seen 2026-10-01"}
+- id: command-length-cap
+  behaviour: Submitted commands are capped at 10,000 characters
+  evidence: D3
+  what_to_do: Base64 transport; refuse before submitting if too long
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9 error table, verbatim error string; observation date not recorded"}
+- id: pods-gone-after-end
+  behaviour: Once a job has ended, describe shows podsInfo.pods as null, so its restart count can no longer be read there
+  evidence: null
+  what_to_do: Keep restart counts from while the job ran, and from the in-job guard files (hpcnav-run)
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25"}
+- id: pending-between-recreations
+  behaviour: While Run:ai re-creates a crashed pod, the job's phase reads Pending again
+  evidence: null
+  what_to_do: Read a Pending job with earlier failed pods as restarting, not waiting
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25"}
+- id: term-looks-like-crash
+  behaviour: A pod that exits 143 after SIGTERM is listed with k8sPhase Error and re-created, like a crashed one
+  evidence: null
+  what_to_do: Tell an interruption from a crash by the in-job job.exit event (signal TERM), not by describe
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25"}
+- id: recreated-pods-verified-2-25
+  behaviour: "Without --backoff-limit, a failing container's pod is re-created (P1, still so on 2.25); hpcnav-run's crash-loop guard stopped it at the 4th pod and the job ended Completed"
+  evidence: P1
+  what_to_do: Run jobs under hpcnav-run
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", command: "hpcnav-test-crash-py, hpcnav-test-crash-bash"}
+- id: exec-hides-exit-code
+  behaviour: "`runai workspace exec` exits 1 whatever the remote command's code; the real code is only in stderr ('command terminated with exit code N')"
+  evidence: null
+  what_to_do: Take runai's own 0 or 1 as success or failure, and read N from stderr when the code matters
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25", note: "guide §6.4; first seen 2026-09-22"}
+- id: suspend-destroys-pod
+  behaviour: "Suspending a workspace destroys its pod, and resuming makes a new one (NAME-0-0 becomes NAME-0-1): only the PVC survives; /tmp, the home folder, runtime installs and running processes are lost"
+  evidence: null
+  what_to_do: Keep anything that must outlast a suspend on the PVC or in the image, and treat a resumed workspace as a fresh machine with the same disk
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§6.4, verified there 2026-09-22"}

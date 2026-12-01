@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:dialect:1",
+  "title": "HPC Navigator scheduler dialect, version 1",
+  "description": "One scheduler version range: command templates, field paths (alternatives separated by |), raw state to neutral state, plain-words reasons, error patterns and capability flags. Data only (WP1.4, WP2.7).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "versions"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "versions": {
+      "type": "string",
+      "pattern": "^>=\\s*[0-9]"
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "waiting",
+          "starting",
+          "stuck_starting",
+          "running",
+          "restarting",
+          "paused",
+          "suspended",
+          "failed",
+          "finished",
+          "stopped",
+          "unknown"
+        ]
+      }
+    },
+    "waiting_reasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "state_notes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "can_list",
+          "can_read_logs",
+          "can_read_quota",
+          "can_read_storage",
+          "can_run_checks",
+          "can_sample_gpu",
+          "can_stop",
+          "can_submit",
+          "free_cpu_jobs",
+          "has_rest_metrics",
+          "has_walltime",
+          "has_workspaces",
+          "needs_ssh",
+          "supports_fractions",
+          "stop_keeps_job"
+        ]
+      },
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  }
+}

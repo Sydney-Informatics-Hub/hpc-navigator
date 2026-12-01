@@ -1,0 +1,38 @@
+# AlphaFold3, step 2 of 2: the structure prediction, on a tenth of a GPU, as the onboarding
+# guide does it ("How to run AlphaFold3", Step 5). Run it only after step 1 has completed: it
+# reads output/<name>/<name>_data.json, which step 1 writes.
+#
+# The command first checks that file and the model weights (af3.bin, in $WORKDIR/alphafold3/params)
+# are there and, if not, stops at once, before the GPU is used, and says which is missing and
+# which step of the guide covers it. Nothing is written outside your folder.
+#
+# The first run compiles the GPU code for the protein's length (can take 20 minutes or more);
+# later runs reuse it. Prediction itself took under a minute for insulin.
+#
+# The command starts in the image's own folder (/app/alphafold), where run_alphafold.py is.
+# Edit JOB_NAME (it must match step 1's), then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: af3-predict
+command:
+  - bash
+  - -c
+  - |
+    JOB_NAME=input
+    d="$WORKDIR/alphafold3"
+    data="$d/output/$JOB_NAME/${JOB_NAME}_data.json"
+    stop() { echo "AlphaFold3 cannot start yet: $1" >&2; bad=1; }
+    [ -n "$WORKDIR" ] || { stop "WORKDIR is empty, so the job does not know your folder: set storage.workdir in your site config"; exit 1; }
+    [ -f "$data" ] || stop "the alignment's output is missing ($data): Step 4 of the onboarding guide's AlphaFold3 page, so run bioinformatics/alphafold3-align and wait until it has completed"
+    [ -f "$d/params/af3.bin" ] || stop "the model weights are missing ($d/params/af3.bin): Step 1 of the guide, where you request them from Google DeepMind"
+    [ -z "$bad" ] || exit 1
+    cd /app/alphafold && python run_alphafold.py --json_path="$data" --model_dir="$d/params" --output_dir="$d/output" --run_data_pipeline=false --num_diffusion_samples=5
+gpu: 0.1
+cpu: 8
+memory: 64G
+expected_hours: 1
+# No idle_minutes: the first run compiles for 20 minutes or more with the GPU idle.
+labels:
+  tool: alphafold3
+extensions:
+  runai:
+    image: sydneyinformaticshub/alphafold3:v3.0.2-20260604

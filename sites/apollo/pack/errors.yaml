@@ -1,0 +1,108 @@
+# Error -> cause -> fix, matched against log tails and command output (regular expressions).
+# Seeded from the agent guide's §9 error table (onboarding guide commit 50290a1). Entries with a
+# recorded check are "observed"; the rest point at the guide.
+- id: runai-not-found
+  pattern: "runai: command not found"
+  cause: The runai CLI is not on the PATH of a non-interactive shell
+  fix: "Use its full path ($HOME/.runai/bin/runai), or add the folder to scheduler.cli_paths"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9"}
+- id: token-expired
+  pattern: "token has expired|Authentication failed"
+  cause: The Run:ai sign-in has expired
+  fix: Run `runai login` in your own terminal; this step is yours, not the agent's
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9"}
+- id: vpn-down
+  pattern: "DNS lookup failed.*no such host"
+  cause: The university VPN is down (whoami still answers from its cached token)
+  fix: Reconnect the VPN; this step is yours
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24", note: "P3; guide §9"}
+- id: not-ready-to-stream
+  pattern: "not ready to stream: pod is not ready"
+  cause: The container is still starting, or has just finished (a race of a few seconds)
+  fix: Wait until the job's phase is final, then read the logs again
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24", note: "P4; guide §9"}
+- id: command-too-long
+  pattern: "must have at most 10000 characters"
+  cause: The submitted command is over Run:ai's 10,000-character limit
+  fix: Send the code separately (a script on the PVC) and run that
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9"}
+- id: exec-no-tty
+  pattern: "inappropriate ioctl for device"
+  cause: "`exec -i` with piped input and no terminal"
+  fix: Use plain exec calls, sending input in chunks (pvc_sync_code.sh)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9"}
+- id: podgrouper-modified
+  pattern: "the object has been modified"
+  cause: A harmless warning seen on nearly every submission
+  fix: Nothing to do
+  source: {tag: observed, date: "2026-09-29", platform: "Run:ai 2.24", note: "guide §9"}
+- id: backoff-limit
+  pattern: "RunaiJob has reached the specified backoff limit"
+  cause: The container kept exiting with an error, so Run:ai re-created it until its limit
+  fix: Read the job's log on the PVC; run the job under hpcnav-run so a crash exits 0 instead of looping
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25", note: "guide §9 and §6.5"}
+- id: shm-bus-error
+  pattern: "insufficient shared memory \\(shm\\)|Unexpected bus error encountered in worker"
+  cause: DataLoader workers ran out of /dev/shm, which is 64 MB without --large-shm
+  fix: Resubmit with --large-shm
+  source: {tag: observed, date: "2026-10-01", platform: "Run:ai 2.24", note: "P6; guide §9"}
+- id: pod-log-gone
+  pattern: "one of requested resource was not found"
+  cause: That pod has gone (re-created, or the job finished), and its output with it
+  fix: Read the job's own log on the PVC (hpcnav-run --log keeps one)
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25", note: "P5; guide §6.5 and §9"}
+- id: cuda-803
+  pattern: "CUDA error 803|unsupported display driver / cuda driver combination"
+  cause: A forward-compatibility libcuda is loaded over the newer host driver
+  fix: Remove /usr/local/cuda/compat/lib from LD_LIBRARY_PATH
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9, from NVIDIA's documentation"}
+- id: permission-denied-mount-root
+  pattern: "Permission denied"
+  cause: Often, writing at the shared mount root, which is not writable
+  fix: Write under the project's own folder ($WORKDIR)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §7 and §9"}
+- id: no-sudo
+  pattern: "sudo: command not found"
+  cause: There is no sudo in cluster containers, by design
+  fix: Move the step into the image's Dockerfile
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §9"}
+- id: exec-exit-code
+  pattern: "command terminated with exit code \\d+"
+  cause: The command run with `runai workspace exec` failed with code N; runai itself exits 1 (quirk exec-hides-exit-code)
+  fix: Read N from the message, then the command's own output or log
+  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25", note: "guide §6.4 and §9"}
+- id: exec-pod-not-found
+  pattern: "pod not found"
+  cause: The workspace is suspended, so it has no pod (quirk suspend-destroys-pod)
+  fix: Check its state with `hpcnav status NAME`; resuming it is the researcher's step
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§6.4, verified there 2026-09-22"}
+- id: insufficient-permissions
+  pattern: "insufficient permissions"
+  cause: The researcher role can't read cluster-wide inventory (`runai node list`, `runai nodepool list`) or change projects, quotas and environments, by design
+  fix: Don't retry; for hardware details or an admin change, the researcher asks support (fact support)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§8 and §9"}
+- id: pending-no-pod
+  pattern: "FailedScheduling|Unschedulable"
+  cause: The job is Pending with no pod, held by the project's quota or by scheduling
+  fix: Read the events in `hpcnav status JOB` (or `runai training standard describe`); wait, or ask for less
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§9; the event text on Apollo is not recorded, the pattern is Kubernetes' usual one"}
+- id: image-wrong-architecture
+  pattern: "no matching manifest for linux/amd64|exec format error"
+  cause: The image was built for another architecture, such as arm64 on an Apple Silicon Mac; the cluster is x86-64
+  fix: Rebuild with `docker buildx build --platform linux/amd64` and push a new version tag
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§6.6 and §9; the pull error on Apollo is not recorded, the pattern is the registry's and the kernel's usual one"}
+- id: cli-training-logs
+  pattern: "unknown command \"logs\" for \"runai training\""
+  cause: The training's sub-noun is missing
+  fix: Use `hpcnav logs JOB`, or `runai training standard logs`
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§9"}
+- id: cli-unknown-flag-project
+  pattern: "unknown flag: --project"
+  cause: Some runai subcommands don't take the long flag name
+  fix: Use -p, and check that subcommand's --help
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§9"}
+- id: cli-type-not-set
+  pattern: "required flag\\(s\\) \"type\" not set"
+  cause: "`runai datasource describe` needs the data source's type"
+  fix: Add --type pvc
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§9"}

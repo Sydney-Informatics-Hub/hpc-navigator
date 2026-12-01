@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:alert.sent",
+  "title": "alert.sent",
+  "description": "An alert reached a channel.",
+  "type": "object",
+  "required": [
+    "rule",
+    "channel"
+  ],
+  "properties": {
+    "rule": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alert_id": {
+      "type": "integer",
+      "description": "The alert in the store (from WP2.4)"
+    },
+    "title": {
+      "type": "string",
+      "description": "What to show, in plain words"
+    },
+    "link": {
+      "type": "string",
+      "description": "The dashboard page that explains it"
+    },
+    "severity": {
+      "enum": ["info", "warn", "bad"],
+      "description": "How serious the alert is, as the in-app list shows it"
+    }
+  },
+  "additionalProperties": true
+}

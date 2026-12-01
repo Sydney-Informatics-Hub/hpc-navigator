@@ -1,0 +1,19 @@
+{
+  "advice": true,
+  "csrf_token": "demo-token",
+  "errors": [],
+  "glossary": [],
+  "multi_site": false,
+  "restricted": false,
+  "sites": [
+    {
+      "command_alias": null,
+      "display_name": "Demo cluster",
+      "scheduler": "fake",
+      "site": "demo",
+      "trust": "draft",
+      "trust_why": "not reviewed by a person yet"
+    }
+  ],
+  "version": "0.0.1"
+}

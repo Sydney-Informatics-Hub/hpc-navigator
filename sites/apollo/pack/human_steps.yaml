@@ -1,0 +1,39 @@
+- id: vpn
+  step: Connect to the university VPN
+  why: The Run:ai control plane is reachable only over the VPN
+  source: {tag: docs, url: "https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/notebooks/login.html", note: "guide §2; URL inferred from _quarto.yml"}
+- id: runai-login
+  step: Sign in to Run:ai in your own terminal
+  why: Sign-in, including single sign-on, is always the researcher's own step; agents never do it
+  command: runai login
+  source: {tag: docs, url: "https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/notebooks/login.html", note: "guide §2 and §6.1"}
+- id: attach
+  step: Anything using --attach
+  why: Attaching to a workload is interactive
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §2"}
+- id: dashr-provisioning
+  step: "Enable Apollo for a DashR project (hpcnav access gives the address): open the project's Data Services tab, turn on Apollo GPU Cluster under Computing Platforms, add the billing codes (required) and complete the onboarding form"
+  why: Access and storage are granted per DashR project by its Chief Investigator or administrator; the provisioner then makes the Run:ai project, adds every member and creates the PVC
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§7.1"}
+- id: docker-login
+  step: Sign in to the container registry before an image is pushed
+  why: Registry credentials are the researcher's own; the agent builds and pushes only once they have signed in
+  command: docker login
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§2, §6.6"}
+- id: globus-login
+  step: "Sign in to Globus and give consent (globus login, then globus session consent if asked); install Globus Connect Personal on a laptop if it is one end"
+  why: These are browser sign-ins and consents; once done, the agent can plan and start transfers with hpcnav move
+  command: globus login
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§2, §6.7 (a)"}
+- id: rds-password
+  step: Type the RDS password when an sftp transfer asks for it
+  why: Passwords are never given to the agent
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§2, §6.7 (b)"}
+- id: group-directory
+  step: "Ask support (fact support) for a folder on the shared PVC, owned by the project group and group-writable (mode 2775, so files made inside keep the group)"
+  why: Members can't write at the shared PVC's mount root and there is no sudo, so only an admin can make the folder
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§7.2"}
+- id: register-environment
+  step: Ask SIH to register an image as an environment or template, so others can pick it in the web UI
+  why: The CLI can only list and describe environments and templates; making one is a web UI or admin action
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "§5.2, §6.6 (C), §8"}

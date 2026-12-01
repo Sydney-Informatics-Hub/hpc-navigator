@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.guard",
+  "title": "job.guard",
+  "description": "A guard inside the job fired.",
+  "type": "object",
+  "required": [
+    "guard",
+    "action"
+  ],
+  "properties": {
+    "guard": {
+      "enum": [
+        "crash_loop",
+        "time_cap",
+        "idle"
+      ]
+    },
+    "limit": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "observed": {
+      "type": [
+        "number",
+        "string",
+        "null"
+      ]
+    },
+    "action": {
+      "enum": [
+        "stopped",
+        "checkpointed_and_stopped"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

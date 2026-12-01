@@ -1,0 +1,3 @@
+# Doctor checks written as data: a read-only command, the answer expected, the fix (WP1.6).
+# Each entry: {id, title, command: [argv], expect: {returncode, stdout_contains}, fix, source}
+[]

@@ -1,0 +1,32 @@
+# What `hpcnav setup` asks a researcher who adds Apollo. The format is in
+# ../../_template/pack/README.md. Questions with a default the researcher isn't asked: the
+# default is used, and shown in setup's summary.
+- id: project
+  field: scheduler.projects
+  ask: Which Run:ai project do you work in on Apollo?
+  help: >-
+    The project's name in Run:ai, the same as in DashR. Signed in, `runai project list` shows
+    yours. A shared project is fine: HPC Navigator shows only your own jobs.
+  pattern: '^[a-z0-9][a-z0-9-]*$'
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §3"}
+- id: claim
+  field: storage.claim
+  ask: What is the name of your project's storage claim (PVC)?
+  help: >-
+    Signed in, `runai pvc list -p PROJECT` shows it; the web UI's Data sources page lists it as
+    the Kubernetes name. New projects get exa-pvc-PROJECT; older ones have pvc-PROJECT.
+  source: {tag: docs, url: "https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/notebooks/CLI.html", note: "the guide (2026-11-19) names exa-pvc-PROJECT the default; older projects have pvc-PROJECT (observed 2026-10-27), so no default: asked"}
+- id: mount
+  field: storage.mount
+  ask: Where is your project's storage mounted in jobs?
+  default: /scratch/{project}
+  pattern: '^/'
+  source: {tag: observed, date: "2026-10-27", platform: "Run:ai 2.25", command: "hpcnav doctor --storage (a CPU check job)", note: "/scratch/PROJECT, as guide §3 says is usual"}
+- id: workdir
+  field: storage.workdir
+  ask: Which folder on the project's storage is yours?
+  help: >-
+    The storage's top folder can't be written to: each member works in their own folder under
+    it, such as /scratch/PROJECT/yourname. Give the full path.
+  pattern: '^/'
+  source: {tag: observed, date: "2026-10-20", platform: "Run:ai 2.25", note: "the mount root is not writable (facts.yaml, mount-root-not-writable)"}

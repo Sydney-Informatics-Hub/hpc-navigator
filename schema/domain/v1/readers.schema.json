@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "tag": {
+          "enum": [
+            "docs",
+            "observed",
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hpcnav:domain:1:readers",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Generated from hpcnav.domains (WP2.8).",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "files": {
+        "description": "Glob patterns, relative to the job's working folder",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "title": "Files",
+        "type": "array"
+      },
+      "id": {
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+        "title": "Id",
+        "type": "string"
+      },
+      "reader": {
+        "description": "A progress reader's name in hpcnav.progress_readers",
+        "title": "Reader",
+        "type": "string"
+      },
+      "source": {
+        "$ref": "#/$defs/Source"
+      },
+      "tool": {
+        "description": "The id of the tool profile whose jobs write these files",
+        "title": "Tool",
+        "type": "string"
+      },
+      "unit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Unit"
+      }
+    },
+    "required": [
+      "id",
+      "source",
+      "reader",
+      "tool",
+      "files"
+    ],
+    "title": "ReaderUse",
+    "type": "object"
+  },
+  "title": "HPC Navigator domain pack, readers.yaml, version 1",
+  "type": "array"
+}

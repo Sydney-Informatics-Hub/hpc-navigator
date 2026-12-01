@@ -1,0 +1,23 @@
+# Integrate single-cell data with scvi-tools (scVI, scANVI) on a GPU fraction, in an NVIDIA
+# PyTorch image with scvi-tools installed for the run.
+#
+# Write your script (integrate.py) to read an AnnData file and save the model and the latent
+# representation; save a checkpoint now and then, so a stopped job can carry on.
+#
+# Edit the script and the GPU, then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: scvi-integrate
+command: [bash, -c, "pip install --user --quiet scvi-tools && python integrate.py"]
+workdir: $WORKDIR/my-single-cell
+env:
+  PIP_CACHE_DIR: $WORKDIR/.cache/pip
+gpu: 0.5                  # scvi-tools models are small: a fraction is likely enough (to be measured)
+cpu: 8
+memory: 64G
+expected_hours: 2
+idle_minutes: 30          # stop, letting it save, if the GPU sits idle this long (after 10 min)
+labels:
+  tool: scvi-tools
+extensions:
+  runai:
+    image: nvcr.io/nvidia/pytorch:25.06-py3

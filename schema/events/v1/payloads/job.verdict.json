@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.verdict",
+  "title": "job.verdict",
+  "description": "An efficiency verdict with its evidence and one suggestion.",
+  "type": "object",
+  "required": [
+    "verdict"
+  ],
+  "properties": {
+    "verdict": {
+      "enum": [
+        "working_well",
+        "waiting_on_cpu",
+        "waiting_on_data",
+        "too_big_a_gpu",
+        "idle",
+        "held_not_started"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
+    "suggestion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thresholds_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The verdict in one plain sentence"
+    }
+  },
+  "additionalProperties": true
+}

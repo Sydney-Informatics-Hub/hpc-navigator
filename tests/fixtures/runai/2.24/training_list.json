@@ -1,0 +1,22 @@
+[
+ {
+  "name": "train-baseline",
+  "phase": "Completed",
+  "project": "example-project"
+ },
+ {
+  "name": "train-small",
+  "phase": "Succeeded",
+  "project": "example-project"
+ },
+ {
+  "name": "train-crashing",
+  "phase": "Failed",
+  "project": "example-project"
+ },
+ {
+  "name": "train-long",
+  "phase": "Running",
+  "project": "example-project"
+ }
+]

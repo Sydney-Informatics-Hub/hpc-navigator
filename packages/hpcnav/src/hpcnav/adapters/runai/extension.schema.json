@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:jobspec:1:extension:runai",
+  "title": "extensions.runai: settings only the Run:ai adapter understands",
+  "description": "A GPU fraction is the neutral gpu field (gpu: 0.5), not a key here.",
+  "type": "object",
+  "properties": {
+    "image": {"type": "string", "minLength": 1, "description": "The container image, e.g. nvcr.io/nvidia/pytorch:25.06-py3 (required to submit)"},
+    "project": {"type": "string", "minLength": 1, "description": "One of the site config's scheduler.projects (default: the first)"},
+    "large_shm": {"type": "boolean", "description": "A large /dev/shm for data loaders (default: on when the job asks for a GPU)"},
+    "node_pool": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}], "description": "Node pool(s), in order of preference"},
+    "exclude_nodes": {"type": "array", "items": {"type": "string", "minLength": 1}, "description": "Nodes to avoid, such as one where jobs got stuck starting"}
+  },
+  "additionalProperties": false
+}

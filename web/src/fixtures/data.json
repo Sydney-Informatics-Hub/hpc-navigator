@@ -1,0 +1,126 @@
+{
+  "errors": [],
+  "space": [
+    {
+      "can_measure": true,
+      "folders": [
+        {
+          "bytes": 49152,
+          "path": ""
+        },
+        {
+          "bytes": 49152,
+          "path": "data"
+        },
+        {
+          "bytes": 49152,
+          "path": "data/cohortA"
+        }
+      ],
+      "free_bytes": 1640752971776,
+      "measured_at": "2026-11-05T02:50:28.798Z",
+      "root": "/demo/scratch/jdoe",
+      "site": "demo",
+      "total_bytes": 1995165736960
+    }
+  ],
+  "transfers": [
+    {
+      "about": "sftp from a CPU workspace on the cluster; you type the password",
+      "after": null,
+      "bytes": null,
+      "can_check": true,
+      "checksum": null,
+      "created_at": "2026-11-05T02:50:28.768Z",
+      "dst": "cluster:/demo/scratch/jdoe/data/cohortB",
+      "files": null,
+      "id": 2,
+      "notes": [
+        "globus: it needs the Globus collection ids for rds, cluster (transfer.globus.collections in the site config)",
+        "no manifest of the source, so the copy can only be listed, not checked: build one where rds is readable (such as mounted on this computer) with `hpcnav move manifest FOLDER -o FILE`, and give it with --manifest",
+        "files already in /demo/scratch/jdoe/data/cohortB with the same names are replaced: check first"
+      ],
+      "request_id": 4,
+      "route": "sftp",
+      "site": "demo",
+      "src": "rds:/demo/rds/PRJ-demo/cohortB",
+      "state": "started",
+      "steps": [
+        {
+          "command": "mkdir -p /demo/scratch/jdoe/data/cohortB && cd /demo/scratch/jdoe/data/cohortB",
+          "text": "Go to where the copy should land",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": "sftp -r jdoe@rds.example.org:/demo/rds/PRJ-demo/cohortB .",
+          "text": "Copy it; type your rds password when asked",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": "sftp jdoe@rds.example.org <<< 'reget -r /demo/rds/PRJ-demo/cohortB /demo/scratch/jdoe/data/cohortB'",
+          "text": "If it stopped part-way, carry on instead of starting again (unverified here)",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": null,
+          "text": "Suspend the workspace when the copy is done: it holds cores and memory",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        }
+      ],
+      "updated_at": "2026-11-05T02:50:28.771Z",
+      "words": null
+    },
+    {
+      "about": "sftp from a CPU workspace on the cluster; you type the password",
+      "after": null,
+      "bytes": 45000,
+      "can_check": true,
+      "checksum": "match",
+      "created_at": "2026-11-05T02:50:28.720Z",
+      "dst": "cluster:/demo/scratch/jdoe/data/cohortA",
+      "files": 6,
+      "id": 1,
+      "notes": [
+        "globus: it needs the Globus collection ids for rds, cluster (transfer.globus.collections in the site config)",
+        "files already in /demo/scratch/jdoe/data/cohortA with the same names are replaced: check first"
+      ],
+      "request_id": 3,
+      "route": "sftp",
+      "site": "demo",
+      "src": "rds:/demo/rds/PRJ-demo/cohortA",
+      "state": "done",
+      "steps": [
+        {
+          "command": "mkdir -p /demo/scratch/jdoe/data/cohortA && cd /demo/scratch/jdoe/data/cohortA",
+          "text": "Go to where the copy should land",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": "sftp -r jdoe@rds.example.org:/demo/rds/PRJ-demo/cohortA .",
+          "text": "Copy it; type your rds password when asked",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": "sftp jdoe@rds.example.org <<< 'reget -r /demo/rds/PRJ-demo/cohortA /demo/scratch/jdoe/data/cohortA'",
+          "text": "If it stopped part-way, carry on instead of starting again (unverified here)",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        },
+        {
+          "command": null,
+          "text": "Suspend the workspace when the copy is done: it holds cores and memory",
+          "where": "a terminal in your data-transfer-workspace workspace on Demo cluster",
+          "who": "you"
+        }
+      ],
+      "updated_at": "2026-11-05T02:50:28.764Z",
+      "words": "all 6 files match by checksums"
+    }
+  ]
+}

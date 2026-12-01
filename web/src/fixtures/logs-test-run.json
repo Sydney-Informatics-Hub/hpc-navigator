@@ -1,0 +1,15 @@
+{
+  "job": "test-run",
+  "known_errors": [
+    {
+      "cause": "A Python package is missing from the job's environment",
+      "fix": "Install it in the image or environment the job uses",
+      "id": "module-not-found",
+      "line": 4
+    }
+  ],
+  "site": "demo",
+  "text": "Loading reads from cohortB/\nTraceback (most recent call last):\n  File \"call_variants.py\", line 3, in <module>\nModuleNotFoundError: No module named 'pysam'\n",
+  "truncated": true,
+  "untrusted": true
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.exit",
+  "title": "job.exit",
+  "description": "The program ended; wrapped_exit is what the wrapper reported to the scheduler.",
+  "type": "object",
+  "required": [
+    "exit_code"
+  ],
+  "properties": {
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "signal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "wrapped_exit": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

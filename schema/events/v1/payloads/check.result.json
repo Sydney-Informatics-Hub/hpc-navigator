@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:check.result",
+  "title": "check.result",
+  "description": "One health check result.",
+  "type": "object",
+  "required": [
+    "check",
+    "status"
+  ],
+  "properties": {
+    "check": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "warn",
+        "fail"
+      ]
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fix": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What the result rests on: the output read, briefly."
+    },
+    "check_command": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A read-only command to check the result yourself."
+    }
+  },
+  "additionalProperties": true
+}

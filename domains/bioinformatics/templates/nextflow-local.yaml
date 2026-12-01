@@ -1,0 +1,29 @@
+# A Nextflow pipeline inside one job, with Nextflow's local executor: the pipeline's tasks run
+# in this job's container, side by side, within its CPUs and memory.
+#
+# - The tools must be in the image (or use -profile conda in an image that has conda): a
+#   container profile (docker, singularity) needs a container runtime the job usually lacks.
+#   Whether a pipeline may submit its own jobs to the cluster is not verified on Apollo.
+# - Set Nextflow's own limits to fit the job (process.cpus, process.memory or nf-core's
+#   resourceLimits) so its tasks don't ask for more than the job has.
+# - `-resume` carries on from the work/ folder after a stop; keep work/ on shared storage.
+# - labels.tool lets HPC Navigator judge the job as a pipeline and read its trace file
+#   (results/pipeline_info/execution_trace_*.txt) for tasks done per sample.
+# - Keep sample names out of the job name: they show in lists and alerts.
+#
+# Edit the pipeline, inputs and resources, then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: pipeline-run
+command: [bash, -c, "nextflow run nf-core/rnaseq -profile conda --input samplesheet.csv --outdir results -resume"]
+workdir: $WORKDIR/my-pipeline
+env:
+  NXF_HOME: $WORKDIR/.nextflow          # Nextflow's own files on shared storage
+gpu: 0                    # a pipeline step that uses a GPU needs one here: ask for a fraction first
+cpu: 16
+memory: 64G
+expected_hours: 12
+labels:
+  tool: nextflow
+extensions:
+  runai:
+    image: nextflow/nextflow:26.10.3

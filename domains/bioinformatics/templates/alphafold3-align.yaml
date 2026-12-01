@@ -1,0 +1,38 @@
+# AlphaFold3, step 1 of 2: the database search, CPU only, so it costs no GPU time (CPU-only
+# jobs are free on Apollo). From the onboarding guide's "How to run AlphaFold3", Step 4.
+#
+# Before the first run (the guide's Steps 1 to 3, done once): the model weights af3.bin in
+# $WORKDIR/alphafold3/params (they carry Google DeepMind's licence terms: the researcher
+# requests them), the sequence databases (about 394 GB) in $WORKDIR/alphafold3/db, and the
+# input JSON that describes the molecules; its file name is the prediction's name.
+# The command first checks that all three are there and, if not, stops at once and says which
+# is missing and which step of the guide covers it. Nothing is written outside your folder.
+# When this job has completed, run step 2 (bioinformatics/alphafold3-predict).
+#
+# The command starts in the image's own folder (/app/alphafold), where run_alphafold.py is.
+# Edit JOB_NAME (the input file's name without .json), then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: af3-align
+command:
+  - bash
+  - -c
+  - |
+    JOB_NAME=input
+    d="$WORKDIR/alphafold3"
+    stop() { echo "AlphaFold3 cannot start yet: $1" >&2; bad=1; }
+    [ -n "$WORKDIR" ] || { stop "WORKDIR is empty, so the job does not know your folder: set storage.workdir in your site config"; exit 1; }
+    [ -f "$d/$JOB_NAME.json" ] || stop "your input file is missing ($d/$JOB_NAME.json): Step 3 of the onboarding guide's AlphaFold3 page"
+    [ -f "$d/params/af3.bin" ] || stop "the model weights are missing ($d/params/af3.bin): Step 1 of the guide, where you request them from Google DeepMind"
+    [ -d "$d/db" ] || stop "the sequence databases are missing ($d/db): Step 2 of the guide, a download of about 394 GB"
+    [ -z "$bad" ] || exit 1
+    cd /app/alphafold && python run_alphafold.py --json_path="$d/$JOB_NAME.json" --model_dir="$d/params" --db_dir="$d/db" --output_dir="$d/output" --run_inference=false
+gpu: 0
+cpu: 8
+memory: 64G
+expected_hours: 1         # about 45 minutes for insulin (51 residues); longer sequences take longer
+labels:
+  tool: alphafold3
+extensions:
+  runai:
+    image: sydneyinformaticshub/alphafold3:v3.0.2-20260604
+    large_shm: true       # the database search tools need it

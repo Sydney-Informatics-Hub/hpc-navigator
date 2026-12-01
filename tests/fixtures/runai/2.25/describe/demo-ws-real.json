@@ -1,0 +1,291 @@
+{
+ "general": {
+  "name": "demo-ws-real",
+  "type": "Workspace",
+  "phase": "Stopped",
+  "project": "test-proj",
+  "createdAt": "2026-09-29T01:17:32.630562Z",
+  "updatedAt": "2026-10-09T04:04:48.744987Z",
+  "submittedBy": "user@example.org"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 0
+   },
+   "cpuCores": {
+    "requested": 8
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "32G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 0,
+   "cpuCores": 0,
+   "gpuMemory": "",
+   "cpuMemory": ""
+  }
+ },
+ "podsInfo": {
+  "pods": null,
+  "runningPods": 0
+ },
+ "events": [
+  {
+   "createdAt": "2026-09-29T01:17:33Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: demo-ws-real-0-0"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:33Z",
+   "reason": "PodGrouperWarning",
+   "message": "Operation cannot be fulfilled on podgroups.scheduling.run.ai \"pg-demo-ws-real-0-502f6e68-ce4a-45dd-b315-a246cb42f4e9\": the object has been modified; please apply your changes to the latest version and try again"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:33Z",
+   "reason": "Pending",
+   "message": "Job status is Pending"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:37Z",
+   "reason": "ContainerCreating",
+   "message": "Job status changed from Pending to ContainerCreating"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:37Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/demo-ws-real-0-0 to node node-a at node-pool default"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:37Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-a"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:46Z",
+   "reason": "AddedInterface",
+   "message": "Add eth0 [10.0.0.1/32] from k8s-pod-network"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:46Z",
+   "reason": "Created",
+   "message": "Created container: demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:46Z",
+   "reason": "Pulled",
+   "message": "Container image \"nvcr.io/nvidia/pytorch:25.06-py3\" already present on machine"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:47Z",
+   "reason": "Running",
+   "message": "Job status changed from ContainerCreating to Running"
+  },
+  {
+   "createdAt": "2026-09-29T01:17:47Z",
+   "reason": "Started",
+   "message": "Started container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:26:03Z",
+   "reason": "Killing",
+   "message": "Stopping container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:26:03Z",
+   "reason": "SuccessfulDelete",
+   "message": "Deleted pod: demo-ws-real-0-0"
+  },
+  {
+   "createdAt": "2026-09-29T01:26:03Z",
+   "reason": "Suspended",
+   "message": "Job status changed from Running to Suspended"
+  },
+  {
+   "createdAt": "2026-09-29T01:26:03Z",
+   "reason": "Suspended",
+   "message": "Job suspended"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:03Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: demo-ws-real-0-1"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:03Z",
+   "reason": "Pending",
+   "message": "Job status changed from Suspended to Pending"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:03Z",
+   "reason": "Resumed",
+   "message": "Job resumed"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:07Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/demo-ws-real-0-1 to node node-a at node-pool default"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:07Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-a"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:07Z",
+   "reason": "PodGrouperWarning",
+   "message": "Operation cannot be fulfilled on podgroups.scheduling.run.ai \"pg-demo-ws-real-0-502f6e68-ce4a-45dd-b315-a246cb42f4e9\": the object has been modified; please apply your changes to the latest version and try again"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:08Z",
+   "reason": "ContainerCreating",
+   "message": "Job status changed from Pending to ContainerCreating"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:55Z",
+   "reason": "AddedInterface",
+   "message": "Add eth0 [10.0.0.1/32] from k8s-pod-network"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:56Z",
+   "reason": "Created",
+   "message": "Created container: demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:56Z",
+   "reason": "Started",
+   "message": "Started container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:56Z",
+   "reason": "Pulled",
+   "message": "Container image \"nvcr.io/nvidia/pytorch:25.06-py3\" already present on machine"
+  },
+  {
+   "createdAt": "2026-09-29T01:57:57Z",
+   "reason": "Running",
+   "message": "Job status changed from ContainerCreating to Running"
+  },
+  {
+   "createdAt": "2026-09-29T02:25:53Z",
+   "reason": "Killing",
+   "message": "Stopping container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T02:25:53Z",
+   "reason": "SuccessfulDelete",
+   "message": "Deleted pod: demo-ws-real-0-1"
+  },
+  {
+   "createdAt": "2026-09-29T02:25:53Z",
+   "reason": "Suspended",
+   "message": "Job suspended"
+  },
+  {
+   "createdAt": "2026-09-29T02:25:53Z",
+   "reason": "Suspended",
+   "message": "Job status changed from Running to Suspended"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:43Z",
+   "reason": "Pending",
+   "message": "Job status changed from Suspended to Pending"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:43Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: demo-ws-real-0-2"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:43Z",
+   "reason": "Resumed",
+   "message": "Job resumed"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:46Z",
+   "reason": "PodGrouperWarning",
+   "message": "Operation cannot be fulfilled on podgroups.scheduling.run.ai \"pg-demo-ws-real-0-502f6e68-ce4a-45dd-b315-a246cb42f4e9\": the object has been modified; please apply your changes to the latest version and try again"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:46Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/demo-ws-real-0-2 to node node-a at node-pool default"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:46Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-a"
+  },
+  {
+   "createdAt": "2026-09-29T03:19:46Z",
+   "reason": "ContainerCreating",
+   "message": "Job status changed from Pending to ContainerCreating"
+  },
+  {
+   "createdAt": "2026-09-29T03:31:33Z",
+   "reason": "AddedInterface",
+   "message": "Add eth0 [10.0.0.1/32] from k8s-pod-network"
+  },
+  {
+   "createdAt": "2026-09-29T03:31:34Z",
+   "reason": "Created",
+   "message": "Created container: demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T03:31:34Z",
+   "reason": "Pulled",
+   "message": "Container image \"nvcr.io/nvidia/pytorch:25.06-py3\" already present on machine"
+  },
+  {
+   "createdAt": "2026-09-29T03:31:35Z",
+   "reason": "Started",
+   "message": "Started container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T03:31:35Z",
+   "reason": "Running",
+   "message": "Job status changed from ContainerCreating to Running"
+  },
+  {
+   "createdAt": "2026-09-29T03:58:33Z",
+   "reason": "SuccessfulDelete",
+   "message": "Deleted pod: demo-ws-real-0-2"
+  },
+  {
+   "createdAt": "2026-09-29T03:58:33Z",
+   "reason": "Suspended",
+   "message": "Job status changed from Running to Suspended"
+  },
+  {
+   "createdAt": "2026-09-29T03:58:33Z",
+   "reason": "Killing",
+   "message": "Stopping container demo-ws-real"
+  },
+  {
+   "createdAt": "2026-09-29T03:58:33Z",
+   "reason": "Suspended",
+   "message": "Job suspended"
+  },
+  {
+   "createdAt": "2026-09-30T11:11:53Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: demo-ws-real-0-3"
+  },
+  {
+   "createdAt": "2026-09-30T11:11:53Z",
+   "reason": "Resumed",
+   "message": "Job resumed"
+  },
+  {
+   "createdAt": "2026-09-30T11:11:53Z",
+   "reason": "Pending",
+   "message": "Job status changed from Suspended to Pending"
+  }
+ ]
+}

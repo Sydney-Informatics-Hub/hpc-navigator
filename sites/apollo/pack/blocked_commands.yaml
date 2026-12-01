@@ -1,0 +1,32 @@
+# Scheduler commands that act, which agents should run only through hpcnav (§5A.7). Agent
+# settings deny them: `pattern` for glob rules (Claude Code: "*" matches any text), `prefixes`
+# for prefix rules (Codex: literal tokens in order; a list means any one of them). Both cover the
+# usual forms, not every form: a full path, `bash -c "..."`, or flags before the subcommand
+# (`runai -p P training submit`) get through.
+- id: runai-submit
+  pattern: "runai * submit *"
+  prefixes:
+    - [runai, [training, workspace, inference], submit]
+    - [runai, training, standard, submit]
+  why: Submitting jobs goes through hpcnav submit (Stage 2), which carries the guards and approvals
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §6.5"}
+- id: runai-submit-short
+  pattern: "runai submit *"
+  prefixes:
+    - [runai, submit]
+  why: The older form of submit
+  source: {tag: inferred, note: "older CLI syntax; blocking more is the safe direction"}
+- id: runai-delete
+  pattern: "runai * delete *"
+  prefixes:
+    - [runai, [training, workspace, inference], delete]
+    - [runai, training, standard, delete]
+  why: Deleting a workload needs the researcher's OK (guide §4)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §4"}
+- id: runai-suspend
+  pattern: "runai * suspend *"
+  prefixes:
+    - [runai, [training, workspace], suspend]
+    - [runai, training, standard, suspend]
+  why: Suspending goes through hpcnav suspend (Stage 2)
+  source: {tag: inferred, note: "suspend for workspaces in Run:ai 2.25 (vendor CLI help); blocking more is the safe direction"}

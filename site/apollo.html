@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apollo with HPC Navigator · University of Sydney</title>
+<meta name="description" content="Use Apollo, the University of Sydney's GPU cluster, through your AI agent. Get access through DashR, set up HPC Navigator in one conversation, and run your first job with the cluster's rules kept for you.">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1620" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apollo with HPC Navigator · University of Sydney">
+<meta property="og:description" content="Use the University of Sydney's GPU cluster through your AI agent, with you in charge.">
+<meta property="og:image" content="https://sydney-informatics-hub.github.io/hpc-navigator/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css?v=13">
+<script>
+  (function () {
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("hpcnav-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/></symbol>
+</svg>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="HPC Navigator, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1 2.4"/><path d="M20 4 L23.2 20 L20 36 L16.8 20 Z" fill="currentColor" opacity="0.9"/><path d="M20 4 L23.2 20 L16.8 20 Z" fill="var(--yes)"/><path d="M4 20 L20 17.4 L36 20 L20 22.6 Z" fill="currentColor" opacity="0.45"/><circle cx="20" cy="20" r="2" fill="var(--paper)" stroke="currentColor" stroke-width="1.2"/></svg>
+      HPC Navigator
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="./">Overview</a>
+      <a href="#different">How Apollo differs</a>
+      <a href="#access">Get access</a>
+      <a href="#setup">Set up</a>
+      <a href="#knows">What it knows</a>
+      <a href="#costs">Costs</a>
+      <a href="#data">Data</a>
+      <a href="#help">Help</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-sm" href="#access">Get started</a>
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch light or dark theme"><svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="course" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<section class="hero apollo-hero graticule" aria-labelledby="hero-h">
+  <svg class="contours" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M-40 560 C 160 470, 300 640, 520 560 S 860 430, 1240 540"/>
+    <path d="M-40 600 C 180 520, 320 690, 540 610 S 880 480, 1240 590"/>
+    <path d="M-40 640 C 200 570, 340 730, 560 660 S 900 530, 1240 640"/>
+    <ellipse cx="160" cy="120" rx="160" ry="66"/>
+    <ellipse cx="160" cy="120" rx="96" ry="38"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <span class="pill new">University of Sydney</span>
+          <span class="stamp">Apollo GPU cluster · Sydney Informatics Hub</span>
+        </div>
+        <h1 id="hero-h">Apollo, through your agent. <em>With you in charge.</em></h1>
+        <p class="lede">Apollo is the University's dedicated GPU platform for research, run by the Sydney Informatics Hub. With HPC Navigator you use it by asking your AI agent in plain words, while the cluster's rules are kept, your GPU-hours are guarded and everything the agent does is shown to you.</p>
+        <div class="cta-row">
+          <a class="btn" href="#access">Get started on Apollo <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="./">What is HPC Navigator?</a>
+        </div>
+        <div class="works-with">
+          <span class="stamp">For</span>
+          <span class="chip">researchers</span>
+          <span class="chip">research students</span>
+          <span class="chip">professional staff</span>
+          <span class="chip">in a DashR project</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="apollo-card" aria-label="Apollo at a glance">
+          <span class="stamp">Apollo at a glance</span>
+          <div class="nodes" aria-hidden="true">
+            <div class="node"><b>DGX H200 · 1</b><div class="gpus"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="fr"></i><i></i><i class="on"></i><i class="on"></i></div></div>
+            <div class="node"><b>DGX H200 · 2</b><div class="gpus"><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="fr"></i></div></div>
+            <div class="node"><b>DGX H200 · 3</b><div class="gpus"><i></i><i class="on"></i><i class="on"></i><i class="fr"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div></div>
+          </div>
+          <dl>
+            <div><dt>GPUs</dt><dd>24 × H200<small>141 GB of memory each</small></dd></div>
+            <div><dt>Per GPU</dt><dd>14 cores<small>and 275 GB of RAM</small></dd></div>
+            <div><dt>Researchers</dt><dd>540<small>in 191 projects</small></dd></div>
+            <div><dt>Faculties</dt><dd>7<small>from across the University</small></dd></div>
+          </dl>
+          <p class="src-note">Scheduled by NVIDIA Run:ai on Kubernetes. Numbers as of 14 October 2026, from the Sydney Informatics Hub. GPU use shown is illustrative.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW APOLLO DIFFERS ============ -->
+<section class="band" id="different" aria-labelledby="df-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>01</b> How Apollo differs</div>
+      <h2 id="df-h">Not a classic HPC cluster, <em>and that's fine.</em></h2>
+      <p>If you've used a Slurm cluster before, much of what you know doesn't apply on Apollo. If you haven't, you needn't learn either: HPC Navigator and your agent handle the differences.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="compare">
+        <thead><tr><th></th><th>On Apollo</th><th class="hn">What HPC Navigator does about it</th></tr></thead>
+        <tbody>
+          <tr><td>Getting in</td><td>No login node, SSH or Slurm. You use the web interface or the <code>runai</code> command line on your own computer, over the University VPN.</td><td class="hn">Runs on your laptop with your own sign-in. Its health check tells a dropped VPN from an expired sign-in.</td></tr>
+          <tr><td>Scheduler</td><td>NVIDIA Run:ai on Kubernetes. A failed pod is re-created, so a crashing job can read as <code>Pending</code> and hold its GPU.</td><td class="hn">Plain states, a crash-loop guard in every job, and the scheduler's own record one click deeper.</td></tr>
+          <tr><td>Software</td><td>Jobs run in container images, without <code>sudo</code>.</td><td class="hn">Starter templates, and a check that your image suits the cluster's GPU driver.</td></tr>
+          <tr><td>Storage</td><td>Only the project's storage outlives a job. It's shared by the project, temporary and not backed up.</td><td class="hn">Output and logs saved where they survive the job; checked transfers to and from the Research Data Store.</td></tr>
+          <tr><td>GPUs</td><td>Whole GPUs or fractions, such as a tenth of an H200. A fraction's busy figure includes other users' work.</td><td class="hn">Presets for fractions, and efficiency verdicts that judge a fraction by your job's own processes.</td></tr>
+          <tr><td>Cost</td><td>Fee-for-service, billed to the project. The scheduler doesn't enforce a budget.</td><td class="hn">Every job's GPU-hours stated before it runs, a spending forecast, and your approval above 1 GPU or 8 GPU-hours.</td></tr>
+          <tr><td>Idle jobs</td><td>A project setting ends jobs whose GPUs stay idle, but only after hours.</td><td class="hn">An alert after 30 idle minutes, and an optional guard that ends the job.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="band wash" id="journey" aria-labelledby="jr-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>02</b> From nothing to your first job</div>
+      <h2 id="jr-h">Four steps, <em>most of them in a chat.</em></h2>
+      <p>Who does each step is marked: some are yours by design, such as signing in, and your agent never takes them over.</p>
+    </div>
+
+    <div class="journey">
+      <div class="jstep reveal" id="access">
+        <div class="jn">1<small>Get access</small></div>
+        <div>
+          <span class="who-tag sih">Chief Investigator or project administrator</span>
+          <h3>Turn on Apollo for a DashR project</h3>
+          <p>Access is per project, not per person. Once a project has Apollo, every member gets in, to its compute and its storage, so decide who is in the project first.</p>
+          <ol>
+            <li>Open the <a href="https://dashr.sydney.edu.au/">Researcher Dashboard (DashR)</a> and use a project that fits, or create a new one.</li>
+            <li>In the project's <b>Data Services</b> tab, turn on <b>Apollo GPU Cluster</b> under <b>Computing Platforms</b> and choose “Add details”.</li>
+            <li>Give the project's <b>billing codes</b> (required) and complete the <b>onboarding form</b>.</li>
+          </ol>
+          <a class="text-link" href="https://sydneyuni.atlassian.net/wiki/spaces/RC/pages/4794843139/Apollo+-+set+up+a+project">SIH's guide to setting up a project</a>
+        </div>
+        <div class="callout" style="border-left-color:var(--go)">
+          <h4>Then the provisioner does the rest</h4>
+          <p>It creates a Run:ai project named after the DashR shortcode, the sign-in groups, every member's access and the project's storage (1 TB by default). It isn't instant: until it finishes, the web interface may say you don't have the required permissions. Wait, and try again.</p>
+          <p style="margin-top:10px;font-size:14.5px;color:var(--muted)">Watch for: a DashR shortcode must start with a lower-case letter for Run:ai.</p>
+        </div>
+      </div>
+
+      <div class="jstep reveal">
+        <div class="jn">2<small>Connect</small></div>
+        <div>
+          <span class="who-tag you">You</span>
+          <h3>Sign in once, the University way</h3>
+          <ul>
+            <li>Off campus, connect to the <a href="https://sydneyuni.service-now.com/sm?id=kb_article_view&amp;sysparm_article=KB0011460">University VPN</a>.</li>
+            <li>Sign in at <a href="https://gpu.sydney.edu.au/">gpu.sydney.edu.au</a> with your UniKey. You'll see the Workloads page.</li>
+            <li>Install the Run:ai command line from there: the <b>?</b> menu, then <b>Researcher Command Line Interface</b>. Your agent can walk you through it.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <h4>Your password stays yours</h4>
+          <p>Signing in, single sign-on included, is always your own step. Your agent tells you when it's needed, and never sees your UniKey password or your RDS password.</p>
+        </div>
+      </div>
+
+      <div class="jstep reveal" id="setup">
+        <div class="jn">3<small>Set up</small></div>
+        <div>
+          <span class="who-tag agent">Your agent, with you</span>
+          <h3>Ask your agent to set up HPC Navigator</h3>
+          <p>In Claude Desktop's Code tab or in Codex, on the computer you use for Apollo:</p>
+          <div class="prompt"><span class="ptext" id="apollo-prompt">Install HPC Navigator with uv tool install hpcnav, then set it up for Apollo.</span><button class="copy" type="button" data-copy="#apollo-prompt"><svg><use href="#i-copy"/></svg>Copy</button></div>
+          <p style="margin-top:16px">It asks what it needs in the chat, one question at a time, suggests the usual answers, and changes nothing until you agree. Then it puts its instructions where your app reads them, checks everything and opens the dashboard beside the chat.</p>
+        </div>
+        <div class="setup-chat" aria-label="Example Apollo setup conversation">
+          <div class="q"><span class="who">Agent</span>Which Run:ai project do you work in on Apollo? It's the same name as in DashR.</div>
+          <div class="a">genomics-lab</div>
+          <div class="q"><span class="who">Agent</span>Your project's storage is usually <code>pvc-genomics-lab</code>, mounted at <code>/scratch/genomics-lab</code>. Use those?</div>
+          <div class="a">Yes.</div>
+          <div class="q"><span class="who">Agent</span>The top folder can't be written to. Which folder under it is yours?</div>
+          <div class="a">/scratch/genomics-lab/alex</div>
+          <div class="q"><span class="who">Agent</span>Please sign in to Run:ai now; I'll wait.</div>
+          <div class="sys"><span class="ok">✓</span> VPN and DNS · <span class="ok">✓</span> signed in, tested with a real call<br><span class="ok">✓</span> storage mounted · <span class="ok">✓</span> your folder is writable</div>
+        </div>
+      </div>
+
+      <div class="jstep reveal">
+        <div class="jn">4<small>First jobs</small></div>
+        <div>
+          <span class="who-tag agent">You and your agent</span>
+          <h3>Start free, then small</h3>
+          <ul>
+            <li><b>A CPU check job first.</b> CPU-only jobs don't count against your project's GPU time, so a first check costs nothing.</li>
+            <li><b>Then a tenth of a GPU</b> for a short test, before asking for whole H200s. The tenth-of-a-GPU preset comes with very little CPU memory, so your agent asks for CPUs and memory for anything beyond a quick check.</li>
+            <li><b>Trainings, not workspaces,</b> for work your agent runs: they need no terminal, end on their own and start more reliably.</li>
+          </ul>
+          <p style="margin-top:10px">Then ask for what you need. Over 1 GPU or 8 GPU-hours, the request waits for your fingerprint or password.</p>
+        </div>
+        <div class="term">
+          <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>what your agent runs</span></div>
+          <pre><span class="p">hpcnav new-job</span> cpu-check --name first-check
+<span class="p">hpcnav submit</span> first-check.yaml --reason "check setup"
+<span class="g">Submitted</span> first-check: CPU only, free
+
+<span class="p">hpcnav new-job</span> pytorch-hf --name pilot
+<span class="p">hpcnav submit</span> pilot.yaml --reason "short pilot"
+<span class="g">Submitted</span> pilot: 0.1 GPU for about 1 h,
+about 0.1 GPU-hours; time cap 1.5 h</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT IT KNOWS ============ -->
+<section class="band" id="knows" aria-labelledby="kw-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>03</b> What it already knows</div>
+      <h2 id="kw-h">Apollo's quirks, <em>learned once, with sources.</em></h2>
+      <p>HPC Navigator's site pack for Apollo holds facts from the onboarding guide and from the cluster itself. Each says where it came from; a guess is marked as one and never relied on.</p>
+    </div>
+    <div class="factcards reveal">
+      <article class="fact"><p>There is no SSH, no login node, no Slurm, no Apptainer and no <code>sudo</code> in containers.</p><footer><span class="srctag docs">docs</span>the onboarding guide</footer></article>
+      <article class="fact"><p>CPU-only throwaway jobs don't count against the project's GPU allocation.</p><footer><span class="srctag docs">docs</span>the onboarding guide</footer></article>
+      <article class="fact"><p>The project storage's top folder can't be written to: each member works in their own folder under it.</p><footer><span class="srctag observed">observed</span>20 Oct 2026</footer></article>
+      <article class="fact"><p>Inside a GPU-fraction job, <code>nvidia-smi</code> shows the fraction's own memory but the whole GPU's busy figure and power, other users' work included.</p><footer><span class="srctag observed">observed</span>14 Oct 2026</footer></article>
+      <article class="fact"><p><code>runai whoami</code> succeeds from a cached token while the VPN is down. Only a real call shows it.</p><footer><span class="srctag observed">observed</span>1 Oct 2026</footer></article>
+      <article class="fact"><p>The tenth-of-a-GPU preset grants only 100 MB of CPU memory; anything beyond a trivial check needs its own CPUs and memory.</p><footer><span class="srctag observed">observed</span>29 Sep 2026</footer></article>
+      <article class="fact"><p>A project's idle-GPU timeout warns a job, then ends it, hours after its GPUs went idle.</p><footer><span class="srctag observed">observed</span>20 Oct 2026</footer></article>
+      <article class="fact"><p>Project storage is temporary and not backed up: delete unused files within 30 days of a job finishing, and keep results on the Research Data Store.</p><footer><span class="srctag docs">docs</span>the onboarding guide</footer></article>
+      <article class="fact"><p>A GPU fraction may be charged as a whole GPU.</p><footer><span class="srctag inferred">inferred</span>shown, never relied on, until checked</footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COSTS ============ -->
+<section class="band wash" id="costs" aria-labelledby="cs-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>04</b> Paying for GPU time</div>
+      <h2 id="cs-h">Fee-for-service, <em>so every GPU-hour counts.</em></h2>
+      <p>GPU time is charged to your project. HPC Navigator tells you what a job will cost before it runs, and helps you waste less of it.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="panel"><span class="stamp">How it's billed</span><h3>To your project's codes</h3><p>Use is billed to the billing codes your project gave in DashR, at subsidised rates for University researchers. Each Chief Investigator has a small free tier to try Apollo out. SIH's rates and billing page has the details.</p></div>
+      <div class="panel"><span class="stamp">What's charged</span><h3>From the moment it's allocated</h3><p>A GPU is charged from the moment it's allocated to your job, image downloads and idle time included. CPU-only jobs don't count. That's why HPC Navigator flags stuck starts and idle GPUs early.</p></div>
+      <div class="panel"><span class="stamp">Keeping count</span><h3>A budget the scheduler won't keep</h3><p>The scheduler doesn't enforce a project's budget, so HPC Navigator does the counting: GPU-hours used, a forecast of when they run out, and reports for grants and applications.</p></div>
+    </div>
+    <div class="term reveal" style="margin-top:24px">
+      <div class="term-bar"><div class="dots"><i></i><i></i><i></i></div><span>ask your agent, or run them yourself</span></div>
+      <pre><span class="p">hpcnav allocation</span>                         <span class="c"># GPU-hours used, the forecast, your project's GPUs in use</span>
+<span class="p">hpcnav report gpu-hours</span>                   <span class="c"># per project and month, for a grant report</span>
+<span class="p">hpcnav report usage</span> --for-application    <span class="c"># usage history, as CSV and a short summary</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section class="band" id="data" aria-labelledby="dt-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>05</b> Your data</div>
+      <h2 id="dt-h">Work on Apollo, <em>keep it on RDS.</em></h2>
+      <p>Apollo's project storage is for working data. Originals and results worth keeping belong on the Research Data Store, which is backed up.</p>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="panel">
+        <span class="stamp">Apollo project storage</span>
+        <h3>Shared, temporary, not backed up</h3>
+        <ul class="ticks">
+          <li>Shared by every member of the project, 1 TB by default</li>
+          <li>The only place that outlives a job</li>
+          <li>Delete unused files within 30 days of a job finishing</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="stamp">Research Data Store (RDS)</span>
+        <h3>Backed up, for what you keep</h3>
+        <ul class="ticks">
+          <li>Originals before a run, results after it</li>
+          <li>Moved with Globus where SIH has exported the project's folder, otherwise sftp from a data-transfer job</li>
+          <li><code>hpcnav move</code> plans either route and checks every file against its checksum</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2 reveal" style="margin-top:28px">
+      <div class="callout" style="border-left-color:var(--go)">
+        <h4>For bioinformatics</h4>
+        <p>Turn on the bioinformatics pack (<code>hpcnav domain on bioinformatics</code>, or ask your agent) for starter jobs such as a Nextflow pipeline or a batch of AlphaFold 3 predictions, set-up checks that stop in seconds before any GPU is used, known errors in the field's tools, and progress per sample.</p>
+      </div>
+      <div class="callout honest">
+        <h4>Restricted data</h4>
+        <p>Whatever your agent reads is sent to its vendor. HPC Navigator keeps metadata only, and restricted projects hide file names and sample IDs, but projects with restricted data need an agent app approved by the University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACK + HELP ============ -->
+<section class="band wash" id="help" aria-labelledby="hp-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="waypoint stamp"><b>06</b> Help and credit</div>
+      <h2 id="hp-h">Where to go next, <em>and how to say thanks.</em></h2>
+    </div>
+    <div class="help-cards reveal">
+      <a href="https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/"><strong>Apollo onboarding guide</strong><span>The full guide to Apollo from SIH: logging in, the command line, environments, data transfer and long jobs.</span><em>sydney-informatics-hub.github.io</em></a>
+      <a href="https://sydneyuni.atlassian.net/wiki/spaces/RC/pages/3579674625/GPU+Cluster"><strong>Apollo support</strong><span>Faults, quotas, storage exports and admin steps go through the Research Computing support form, linked from the GPU Cluster page.</span><em>sydneyuni.atlassian.net</em></a>
+      <a href="https://dashr.sydney.edu.au/"><strong>DashR</strong><span>Your projects, their members and billing codes, and turning on Apollo.</span><em>dashr.sydney.edu.au</em></a>
+      <a href="./"><strong>HPC Navigator</strong><span>How it works, what keeps you safe, and the paper.</span><em>Overview</em></a>
+    </div>
+    <h3 class="sub-h reveal" style="margin-top:56px">Acknowledge Apollo in your publications</h3>
+    <div class="ack reveal">
+      <blockquote id="ack-text">The authors acknowledge the use of the Apollo GPU cluster, a service provided by the Sydney Informatics Hub, a Core Research Facility of the University of Sydney.</blockquote>
+      <button class="copy" type="button" data-copy="#ack-text"><svg><use href="#i-copy"/></svg>Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="cl-h">
+  <div class="graticule-dark" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h2 id="cl-h">Twenty-four H200s. <em>One conversation away.</em></h2>
+      <p>Get your project onto Apollo, ask your agent to set up HPC Navigator, and start with a free check job.</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="#access">Get access <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="./#paper">Read the paper</a>
+      <a class="btn ghost" href="https://github.com/Sydney-Informatics-Hub/hpc-navigator"><svg aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M20 4 L23.2 20 L20 36 L16.8 20 Z" fill="currentColor" opacity="0.9"/><path d="M20 4 L23.2 20 L16.8 20 Z" fill="var(--yes)"/><path d="M4 20 L20 17.4 L36 20 L20 22.6 Z" fill="currentColor" opacity="0.45"/></svg>HPC Navigator</a>
+        <p>Developed at the Sydney Informatics Hub, a Core Research Facility of the University of Sydney.</p>
+      </div>
+      <div><h5>Project</h5><ul><li><a href="https://github.com/Sydney-Informatics-Hub/hpc-navigator">Source code</a></li><li><a href="https://pypi.org/project/hpcnav/">hpcnav on PyPI</a></li><li><a href="./#paper">The paper</a></li></ul></div>
+      <div><h5>Learn</h5><ul><li><a href="./#how">How it works</a></li><li><a href="./#safe">Safety</a></li><li><a href="./#faq">Questions</a></li></ul></div>
+      <div><h5>University of Sydney</h5><ul><li><a href="https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/">Apollo onboarding guide</a></li><li><a href="https://sydneyuni.atlassian.net/wiki/spaces/RC/pages/3579674625/GPU+Cluster">Apollo support</a></li><li><a href="https://dashr.sydney.edu.au/">DashR</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 The University of Sydney. Apache-2.0 licence.</span><span>Run:ai and NVIDIA are trademarks of NVIDIA Corporation.</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=13" defer></script>
+</body>
+</html>

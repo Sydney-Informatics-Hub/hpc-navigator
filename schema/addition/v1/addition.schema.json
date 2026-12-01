@@ -1,0 +1,618 @@
+{
+  "$defs": {
+    "ExtensionKeyAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "example": {
+          "description": "A value to test with",
+          "title": "Example"
+        },
+        "flag": {
+          "description": "The scheduler flag, e.g. [\"--priority\", \"{value}\"]; for a boolean, the flag alone, added when true",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Flag",
+          "type": "array"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,40}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "kind": {
+          "const": "extension_key",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "value_schema": {
+          "additionalProperties": true,
+          "description": "JSON Schema for the value: type string, integer, number or boolean",
+          "title": "Value Schema",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "key",
+        "value_schema",
+        "flag",
+        "example"
+      ],
+      "title": "ExtensionKeyAddition",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "statement"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "FactAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "entry": {
+          "$ref": "#/$defs/Fact"
+        },
+        "kind": {
+          "const": "fact",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "entry"
+      ],
+      "title": "FactAddition",
+      "type": "object"
+    },
+    "GpuPresetAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "gpu": {
+          "description": "GPUs: a whole number, or a fraction of one",
+          "exclusiveMinimum": 0,
+          "title": "Gpu",
+          "type": "number"
+        },
+        "kind": {
+          "const": "gpu_preset",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "preset": {
+          "pattern": "^[a-z][a-z0-9-]{0,40}$",
+          "title": "Preset",
+          "type": "string"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "preset",
+        "gpu"
+      ],
+      "title": "GpuPresetAddition",
+      "type": "object"
+    },
+    "HowToAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "kind": {
+          "const": "howto",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "page": {
+          "$ref": "#/$defs/HowToPage"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "page"
+      ],
+      "title": "HowToAddition",
+      "type": "object"
+    },
+    "HowToPage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "A shipped page's id replaces it",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "text": {
+          "description": "The page, in Markdown",
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "when": {
+          "description": "When the agent should read it, in one line",
+          "minLength": 1,
+          "title": "When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "when",
+        "source",
+        "text"
+      ],
+      "title": "HowToPage",
+      "type": "object"
+    },
+    "KnownError": {
+      "additionalProperties": false,
+      "properties": {
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "fix": {
+          "title": "Fix",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "pattern": {
+          "title": "Pattern",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "pattern",
+        "cause",
+        "fix"
+      ],
+      "title": "KnownError",
+      "type": "object"
+    },
+    "KnownErrorAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "entry": {
+          "$ref": "#/$defs/KnownError"
+        },
+        "examples": {
+          "description": "Log lines, as written, that the pattern must explain",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Examples",
+          "type": "array"
+        },
+        "kind": {
+          "const": "known_error",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "entry",
+        "examples"
+      ],
+      "title": "KnownErrorAddition",
+      "type": "object"
+    },
+    "RemoteSettings": {
+      "additionalProperties": false,
+      "description": "What may change about a remote store the site config already has. Not its roots.",
+      "properties": {
+        "about": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "About"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "user": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User"
+        }
+      },
+      "title": "RemoteSettings",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "tag": {
+          "enum": [
+            "docs",
+            "observed",
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "TemplateAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "kind": {
+          "const": "template",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "spec": {
+          "additionalProperties": true,
+          "description": "A job spec (hpcnav.jobspec/1)",
+          "title": "Spec",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind",
+        "spec"
+      ],
+      "title": "TemplateAddition",
+      "type": "object"
+    },
+    "TransferAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "about": {
+          "description": "What it adds and why, in one sentence",
+          "minLength": 1,
+          "title": "About",
+          "type": "string"
+        },
+        "globus_collections": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Globus Collections",
+          "type": "object"
+        },
+        "kind": {
+          "const": "transfer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Also the work folder's and the override's name",
+          "pattern": "^[a-z][a-z0-9-]{1,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "remotes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RemoteSettings"
+          },
+          "title": "Remotes",
+          "type": "object"
+        },
+        "schema": {
+          "const": "hpcnav.addition/1",
+          "default": "hpcnav.addition/1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "workspace": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace"
+        }
+      },
+      "required": [
+        "name",
+        "about",
+        "kind"
+      ],
+      "title": "TransferAddition",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hpcnav:addition:1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One small thing a researcher asked for, added as a local override after a test and one approval (WP2.7 part 2). Generated from hpcnav.adapt.additions.",
+  "discriminator": {
+    "mapping": {
+      "extension_key": "#/$defs/ExtensionKeyAddition",
+      "fact": "#/$defs/FactAddition",
+      "gpu_preset": "#/$defs/GpuPresetAddition",
+      "howto": "#/$defs/HowToAddition",
+      "known_error": "#/$defs/KnownErrorAddition",
+      "template": "#/$defs/TemplateAddition",
+      "transfer": "#/$defs/TransferAddition"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/KnownErrorAddition"
+    },
+    {
+      "$ref": "#/$defs/FactAddition"
+    },
+    {
+      "$ref": "#/$defs/TemplateAddition"
+    },
+    {
+      "$ref": "#/$defs/GpuPresetAddition"
+    },
+    {
+      "$ref": "#/$defs/TransferAddition"
+    },
+    {
+      "$ref": "#/$defs/ExtensionKeyAddition"
+    },
+    {
+      "$ref": "#/$defs/HowToAddition"
+    }
+  ],
+  "title": "HPC Navigator data addition, version 1"
+}

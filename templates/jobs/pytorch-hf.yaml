@@ -1,0 +1,25 @@
+# PyTorch with Hugging Face on an NVIDIA NGC image: fine-tune or evaluate a model on one GPU.
+#
+# Edit the command, the image, the GPUs and expected_hours, then:
+#   hpcnav submit THIS-FILE --reason "why this job"
+# HPC Navigator names it uniquely, runs it under hpcnav-run (a time cap at 1.5 x expected_hours,
+# the output kept in a log, SIGTERM passed on so it can save a checkpoint, a stop if the GPU
+# sits idle for idle_minutes) and sets thread limits to the CPU cores below. More than 1 GPU or 8 GPU-hours waits for your approval.
+# The fields are in schema/jobspec/v1/jobspec.schema.json; each scheduler's own settings go
+# under extensions.<scheduler>, and the other blocks are ignored.
+schema: hpcnav.jobspec/1
+name: hf-finetune
+# $WORKDIR is your folder on the shared storage. Resume from the last checkpoint, so a
+# restarted or extended job carries on instead of starting again.
+command: [bash, -c, "python train.py --output_dir checkpoints --resume_from_checkpoint auto"]
+workdir: $WORKDIR/my-project
+env:
+  HF_HOME: $WORKDIR/.cache/huggingface      # keep downloaded models on shared storage
+gpu: 1                    # a number, a fraction such as 0.5 where the site allows it, or a preset
+cpu: 8
+memory: 64G
+expected_hours: 4         # the GPU-hour estimate and the time cap come from this
+idle_minutes: 30          # stop, letting it save, if the GPU sits idle this long (after 10 min)
+extensions:
+  runai:
+    image: nvcr.io/nvidia/pytorch:25.06-py3

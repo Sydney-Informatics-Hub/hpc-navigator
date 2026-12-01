@@ -1,0 +1,38 @@
+[project]
+name = "hpcnav-job"
+dynamic = ["version"]
+description = "HPC Navigator inside your jobs: crash-loop guard, time cap, checkpoints that resume, and progress (standard library only)"
+readme = "README.md"
+# Runs inside researchers' own images, so it supports older Pythons than hpcnav does
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Sydney Informatics Hub, The University of Sydney" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+    "Topic :: System :: Distributed Computing",
+]
+keywords = ["hpc", "gpu", "checkpoint", "slurm", "kubernetes", "run:ai"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://sydney-informatics-hub.github.io/hpc-navigator/"
+Source = "https://github.com/Sydney-Informatics-Hub/hpc-navigator"
+Issues = "https://github.com/Sydney-Informatics-Hub/hpc-navigator/issues"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/hpcnav_job/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hpcnav_job"]
+
+# wrappers/hpcnav-run ships as a script (hatch_build.py)
+[tool.hatch.build.hooks.custom]

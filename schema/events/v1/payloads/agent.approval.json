@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:agent.approval",
+  "title": "agent.approval",
+  "description": "An approval request changed state.",
+  "type": "object",
+  "required": [
+    "request_id",
+    "state"
+  ],
+  "properties": {
+    "request_id": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "state": {
+      "enum": [
+        "requested",
+        "approved",
+        "declined",
+        "expired"
+      ]
+    },
+    "by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "via": {
+      "enum": [
+        "chat",
+        "system-dialog",
+        "dashboard",
+        null
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

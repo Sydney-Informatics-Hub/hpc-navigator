@@ -1,0 +1,22 @@
+# Basecall Oxford Nanopore POD5 files with Dorado on one GPU, then write the sequencing summary
+# (reads basecalled, which HPC Navigator shows as the job's progress once it is written).
+#
+# `sup` is the most accurate model and the slowest; `hac` is faster. Dorado downloads the model
+# the first time; keep models on shared storage (--models-directory) so a rerun skips that.
+# Keep sample names out of the job name: they show in lists and alerts.
+#
+# Edit the folders and model, then: hpcnav submit THIS-FILE --reason "why"
+schema: hpcnav.jobspec/1
+name: basecalling
+command: [bash, -c, "mkdir -p models calls && dorado basecaller sup pod5/ --models-directory models > calls/calls.bam && dorado summary calls/calls.bam > sequencing_summary.txt"]
+workdir: $WORKDIR/my-run
+gpu: 1                    # Dorado keeps a whole GPU busy; a fraction slows it down
+cpu: 8
+memory: 32G
+expected_hours: 8
+idle_minutes: 30          # stop, letting it save, if the GPU sits idle this long (after 10 min)
+labels:
+  tool: dorado
+extensions:
+  runai:
+    image: ontresearch/dorado:sha9809639e07a927bcc0f584dadd5e59674cf59f3f

@@ -1,0 +1,62 @@
+{
+ "general": {
+  "name": "stuck-start",
+  "phase": "Initializing",
+  "phaseMessage": null,
+  "createdAt": "2026-10-14T08:49:50Z",
+  "updatedAt": "2026-10-14T08:59:00Z",
+  "project": "test-proj",
+  "submittedBy": "user@example.org",
+  "type": "Training"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 1
+   },
+   "cpuCores": {
+    "requested": 8
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "64G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 1,
+   "cpuCores": 8,
+   "gpuMemory": "",
+   "cpuMemory": "64G"
+  }
+ },
+ "podsInfo": {
+  "pods": [
+   {
+    "name": "stuck-start-0-0",
+    "k8sPhase": "Pending",
+    "nodeName": "node-c"
+   }
+  ]
+ },
+ "events": [
+  {
+   "createdAt": "2026-10-14T08:49:58Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: stuck-start-0-0"
+  },
+  {
+   "createdAt": "2026-10-14T08:50:00Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/stuck-start-0-0 to node node-c at node-pool default"
+  },
+  {
+   "createdAt": "2026-10-14T08:50:00Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-c"
+  }
+ ]
+}

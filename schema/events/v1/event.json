@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1",
+  "title": "HPC Navigator event, version 1",
+  "description": "One event: one line in a JSON Lines file or one row in the store. Unknown fields are kept and ignored. The payload is checked against payloads/<kind>.json.",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "time",
+    "site",
+    "source",
+    "kind",
+    "severity",
+    "payload"
+  ],
+  "properties": {
+    "schema": {
+      "const": "hpcnav.event/1"
+    },
+    "id": {
+      "type": "string",
+      "description": "UUIDv7, made by the writer; ingest is idempotent on it",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "description": "UTC, RFC 3339, ending in Z"
+    },
+    "site": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "project": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "user": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^([a-z0-9]+-adapter|hpcnav-job|hpcnav-run|cli|mover|doctor|site-feed|alerts|ui|collector|mcp)$"
+    },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z_]+)*$"
+    },
+    "subject": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pod": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "step": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": true
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "notice",
+        "warning",
+        "critical"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

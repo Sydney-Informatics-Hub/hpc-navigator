@@ -1,0 +1,1 @@
+# Lines in core allowed to name a scheduler, as "<path>: <the line, stripped>". Keep this short.

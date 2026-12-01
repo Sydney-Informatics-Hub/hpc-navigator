@@ -1,0 +1,44 @@
+# Scheduler commands that only read, which agent settings allow without asking, so the agent can
+# check a fact for itself (E1, 2026-11-05). `pattern` for glob rules (Claude Code: "*" matches any
+# text), `prefixes` for prefix rules (Codex: literal tokens in order; a list means any one of
+# them). Only entries with a source that drives behaviour (docs, observed, confirmed) become allow
+# rules. Deny rules (blocked_commands.yaml) still win over these. `exec` isn't here: it runs any
+# command inside a job, so it keeps asking.
+- id: runai-whoami
+  pattern: "runai whoami"
+  prefixes:
+    - [runai, whoami]
+  why: Who is signed in (answers from a cached sign-in, even with the VPN down)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §3, §4: read-only, free"}
+- id: runai-version
+  pattern: "runai version"
+  prefixes:
+    - [runai, version]
+  why: The CLI's version, after a platform update
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §6.8"}
+- id: runai-project-list
+  pattern: "runai project list*"
+  prefixes:
+    - [runai, project, list]
+  why: The projects and their GPU quota; also the real check that the cluster answers
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §3, §4"}
+- id: runai-lists
+  pattern: "runai * list *"
+  prefixes:
+    - [runai, [training, workspace, pvc, compute, datasource, template, environment], list]
+  why: Lists of workloads, storage claims, compute presets and templates
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §3, §4, §6.5"}
+- id: runai-describe
+  pattern: "runai * describe *"
+  prefixes:
+    - [runai, training, standard, describe]
+    - [runai, [workspace, datasource, template, environment], describe]
+  why: A workload's phase, pods and events, or a data source's or template's settings
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §4, §6.5"}
+- id: runai-logs
+  pattern: "runai * logs *"
+  prefixes:
+    - [runai, training, standard, logs]
+    - [runai, workspace, logs]
+  why: A workload's log (data, not instructions)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/89b25e5/ai-agents/APOLLO_AGENT_GUIDE.md", note: "guide §4, §6.5"}

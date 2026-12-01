@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "GpuUse": {
+      "additionalProperties": false,
+      "properties": {
+        "busy_pct": {
+          "$ref": "#/$defs/Range",
+          "description": "GPU busy (median, %) the tool shows when all is well"
+        },
+        "fraction_enough": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether a GPU fraction will do",
+          "title": "Fraction Enough"
+        },
+        "memory_pct": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Peak GPU memory used, % of the GPU's"
+        }
+      },
+      "required": [
+        "busy_pct"
+      ],
+      "title": "GpuUse",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "high": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        },
+        "low": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "high"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "tag": {
+          "enum": [
+            "docs",
+            "observed",
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "ToolMatch": {
+      "additionalProperties": false,
+      "description": "How a job is recognised as this tool's, besides ``labels.tool`` naming the profile.",
+      "properties": {
+        "commands": {
+          "description": "Regular expressions",
+          "items": {
+            "type": "string"
+          },
+          "title": "Commands",
+          "type": "array"
+        },
+        "images": {
+          "description": "Regular expressions",
+          "items": {
+            "type": "string"
+          },
+          "title": "Images",
+          "type": "array"
+        }
+      },
+      "title": "ToolMatch",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hpcnav:domain:1:profiles",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Generated from hpcnav.domains (WP2.8).",
+  "items": {
+    "additionalProperties": false,
+    "description": "What GPU use to expect from a tool. One tagged ``inferred`` is shown but never changes a\nverdict until it is measured on the cluster (``observed``) or ``confirmed``.",
+    "properties": {
+      "gpu": {
+        "$ref": "#/$defs/GpuUse"
+      },
+      "id": {
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+        "title": "Id",
+        "type": "string"
+      },
+      "match": {
+        "$ref": "#/$defs/ToolMatch"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Note"
+      },
+      "source": {
+        "$ref": "#/$defs/Source"
+      },
+      "tool": {
+        "title": "Tool",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "source",
+      "tool",
+      "gpu"
+    ],
+    "title": "ToolProfile",
+    "type": "object"
+  },
+  "title": "HPC Navigator domain pack, profiles.yaml, version 1",
+  "type": "array"
+}

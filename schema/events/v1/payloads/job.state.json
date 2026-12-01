@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.state",
+  "title": "job.state",
+  "description": "A job moved from one neutral state to another.",
+  "type": "object",
+  "required": [
+    "to"
+  ],
+  "properties": {
+    "from": {
+      "enum": [
+        "waiting",
+        "starting",
+        "stuck_starting",
+        "running",
+        "restarting",
+        "paused",
+        "suspended",
+        "failed",
+        "finished",
+        "stopped",
+        "unknown",
+        null
+      ]
+    },
+    "to": {
+      "enum": [
+        "waiting",
+        "starting",
+        "stuck_starting",
+        "running",
+        "restarting",
+        "paused",
+        "suspended",
+        "failed",
+        "finished",
+        "stopped",
+        "unknown"
+      ]
+    },
+    "raw_phase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "node": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "plain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The state in one plain sentence"
+    },
+    "attempt": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Start attempt, when restarting"
+    }
+  },
+  "additionalProperties": true
+}

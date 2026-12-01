@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:transfer.progress",
+  "title": "transfer.progress",
+  "description": "A transfer is under way.",
+  "type": "object",
+  "required": [
+    "transfer_id"
+  ],
+  "properties": {
+    "transfer_id": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    },
+    "src": {
+      "type": "string"
+    },
+    "dst": {
+      "type": "string"
+    },
+    "bytes_done": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "bytes_total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "files_done": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "files_total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "checksum": {
+      "enum": [
+        "pending",
+        "match",
+        "mismatch",
+        null
+      ]
+    }
+  },
+  "additionalProperties": true
+}

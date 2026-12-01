@@ -1,0 +1,37 @@
+# Known errors of the field's tools: pattern (a regular expression matched against log lines),
+# cause and fix, the site pack's format. Shown on job pages, in hpcnav logs and to the agent.
+- id: af3-setup-incomplete
+  pattern: "AlphaFold3 cannot start yet:"
+  cause: The job stopped at its first check, before AlphaFold3 ran, because something it needs is not in your folder yet (the log line says what, and which step of the onboarding guide covers it)
+  fix: "Do that step of the guide, then submit again: the input file is Step 3, the model weights Step 1 (you request them from Google DeepMind yourself), the sequence databases Step 2, and the prediction's input from the alignment job Step 4. Everything goes in your own folder, alphafold3/ under your work folder"
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Steps 1 to 4; the log line is the two AlphaFold3 templates' own check"}
+- id: af3-weights-missing
+  pattern: "FileNotFoundError.*af3\\.bin"
+  cause: AlphaFold3's model weights file af3.bin is missing or in the wrong place
+  fix: Put af3.bin directly inside alphafold3/params/, not in a subfolder (the onboarding guide's Step 1)
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Troubleshooting"}
+- id: af3-database-missing
+  pattern: "FileNotFoundError.*(\\.fa|\\.fasta|mmcif_files)"
+  cause: One of AlphaFold3's sequence databases is missing or has an unexpected name
+  fix: Check that every file fetch_databases.sh downloads is in alphafold3/db/ with its original name
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Troubleshooting"}
+- id: af3-alignment-not-done
+  pattern: "FileNotFoundError.*_data\\.json"
+  cause: The prediction job can't find the alignment's output, so the alignment job hasn't finished or the names differ
+  fix: Wait until the alignment job has completed and check that <name>_data.json is in alphafold3/output/<name>/
+  source: {tag: docs, url: "https://github.com/Sydney-Informatics-Hub/gpu-cluster-onboarding-guide/blob/main/notebooks/alphafold3_guide.md", note: "Troubleshooting"}
+- id: nextflow-task-killed
+  pattern: "terminated with an error exit status \\((13[7-9]|140)\\)"
+  cause: A pipeline task was killed, most often for using more memory than it was given
+  fix: Give the task more memory (with errorStrategy retry and memory growing per attempt), and keep the total within the job's memory
+  source: {tag: docs, url: "https://www.nextflow.io/docs/latest/process.html", note: "Dynamic task resources: exit status 137 to 140"}
+- id: nextflow-too-few-gpus
+  pattern: "Task requirement exceeds available accelerators"
+  cause: A pipeline task asks for more GPUs (accelerator) than this job has
+  fix: Ask for that many GPUs in the job spec, or lower the process's accelerator setting
+  source: {tag: docs, url: "https://github.com/nextflow-io/nextflow/blob/master/modules/nextflow/src/main/groovy/nextflow/processor/LocalPollingMonitor.groovy"}
+- id: colabfold-msa-server-limit
+  pattern: "(?i)(too many requests|rate limit).*(msa|colabfold)|(msa|colabfold).*(too many requests|rate limit)"
+  cause: The public ColabFold MSA server is limiting requests
+  fix: Send fewer sequences at a time, or build the alignments yourself with colabfold_search
+  source: {tag: inferred, note: "message wording to be confirmed from a real log"}

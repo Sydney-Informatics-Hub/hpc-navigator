@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:job.metrics",
+  "title": "job.metrics",
+  "description": "One GPU and CPU sample, or the average over window_s.",
+  "type": "object",
+  "required": [
+    "origin"
+  ],
+  "properties": {
+    "gpu_util_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "gpu_mem_used_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "gpu_mem_total_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "power_w": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cpu_cores_used": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "window_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "gpu_count": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Where the sample came from: nvml, nvidia-smi, or an adapter's own source such as <scheduler>-api"
+    }
+  },
+  "additionalProperties": true
+}

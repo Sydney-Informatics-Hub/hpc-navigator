@@ -1,0 +1,139 @@
+# Run:ai 2.25 (Apollo since the October 2026 update). Field paths separated by | are tried in
+# order. Verified on real `describe -o json` output (2026-10-14): general.name, general.phase,
+# general.phaseMessage, general.project, general.submittedBy, general.createdAt, events[] with
+# reason and createdAt, podsInfo.pods[] with name, k8sPhase, nodeName and completedAt, and
+# compute.requestedResources.gpuCompute.requested; on a researcher's own jobs (2026-10-20) also
+# that podsInfo.pods is null once a job has ended, that events go on after the end (an idle-GPU
+# timeout warning, WorkloadTimeoutApproaching), and that workspace describe has the same shape.
+# `list --json --raw` (2026-10-20): {"workloads": [...]} with name, phase, projectName,
+# submittedBy, createdAt, completedAt and conditions. `runai version` prints
+# "runai-cli/2.25.28 sdk/2.114.4": the CLI's version, not necessarily the control plane's.
+name: "2.25"
+versions: ">=2.25,<2.26"
+
+commands:
+  version:            [runai, version]
+  whoami:             [runai, whoami]
+  projects:           [runai, project, list]           # a real call: whoami answers from a cached token (P3)
+  # --raw gives the API's workload objects, with submittedBy and times (seen 2026-10-20)
+  list_trainings:     [runai, training, list, -p, "{project}", --json, --raw]
+  list_workspaces:    [runai, workspace, list, -p, "{project}", --json, --raw]
+  describe_training:  [runai, training, standard, describe, "{job}", -p, "{project}", -o, json,
+                       --pod-limit, "-1", --event-limit, "-1"]
+  describe_workspace: [runai, workspace, describe, "{job}", -p, "{project}", -o, json]
+  logs_tail:          [runai, training, standard, logs, "{job}", -p, "{project}", --tail, "{tail}"]
+  logs_all:           [runai, training, standard, logs, "{job}", -p, "{project}"]
+  gpu_sample:         [runai, training, standard, exec, "{job}", -p, "{project}", --, nvidia-smi,
+                       "--query-gpu=utilization.gpu,memory.used,memory.total,power.draw",
+                       "--format=csv,noheader,nounits"]
+  # A throwaway CPU-only check: never a GPU flag. --backoff-limit 1, because Run:ai treats 0 as
+  # unset (6 retries, guide). Run:ai deletes it 10 min after it completes (verified on Apollo
+  # 2026-10-20 with 3m: gone 3 min after Completed), so nothing is left to delete by hand.
+  # the busiest processes, to tell a GPU waiting on the host (one core at 100 %); read-only
+  top_sample:         [runai, training, standard, exec, "{job}", -p, "{project}", --, top, -bn1]
+  # A stop that lets the program save: SIGTERM to the program, not the container's first process
+  signal_process:     [runai, training, standard, exec, "{job}", -p, "{project}", --, kill, "-{signal}", "{pid}"]
+  submit_check:       [runai, training, standard, submit, "{job}", -p, "{project}", -i, "{image}",
+                       --cpu-core-request, "1", --cpu-memory-request, "2G",
+                       --user-group-source, fromIdpToken,
+                       --backoff-limit, "1", --auto-deletion-time-after-completion, "10m"]
+  check_status:       [runai, training, list, -p, "{project}", --json]
+  # Quota, what the project has in use and Run:ai's own averages (seen 2026-10-23, read-only)
+  project_usage:      [runai, project, list, --json, --raw]
+  # Acting (WP2.1). Flags from `runai training standard submit --help` and `... suspend --help`
+  # of runai-cli 2.25.28 (docs, 2026-10-23); not yet run on Apollo. The adapter adds GPUs,
+  # CPU, memory, --large-shm, node pools, the PVC, -e variables and the command.
+  # --backoff-limit 1 as for checks; no auto-deletion: a job's record is the researcher's.
+  # No --run-as-user: between 2026-11-08 and 11-10 Apollo's cluster policy takes the user and group
+  # only fromIdpToken (its default) or fromTheImage, and the flag asked for another source
+  # ("Field: security.uidGidSource", seen 2026-11-10). --user-group-source fromIdpToken says so
+  # outright, as the onboarding guide has since 2026-11-19, so files on the PVC are the
+  # researcher's; the check above passes it too.
+  submit:             [runai, training, standard, submit, "{job}", -p, "{project}", -i, "{image}",
+                       --user-group-source, fromIdpToken, --backoff-limit, "1"]
+  # Suspend frees the GPUs and keeps the workload (the web UI calls it Stop; the phase then
+  # reads Stopped, inferred); `resume` would start it again. Delete stays the researcher's.
+  suspend_training:   [runai, training, standard, suspend, "{job}", -p, "{project}"]
+  suspend_workspace:  [runai, workspace, suspend, "{job}", -p, "{project}"]
+
+fields:
+  list_items:      "workloads|items|data"      # when list --json gives an object, not a list
+  list_name:       "name|workloadName|Name|metadata.name"
+  list_phase:      "phase|status|Phase|Status|status.phase"
+  list_created:    "createdAt|creationTimestamp|submittedAt|metadata.creationTimestamp"
+  list_completed:  "completedAt"
+  list_project:    "projectName|project|metadata.namespace"
+  list_user:       "submittedBy"
+  whoami_user:     '([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+)'   # regular expression on `runai whoami`
+  name:            "general.name|name|metadata.name|workloadName"
+  phase:           "general.phase|phase|status.phase"
+  phase_message:   "general.phaseMessage|phaseMessage"
+  project:         "general.project|project"
+  submitted_by:    "general.submittedBy|submittedBy"
+  created:         "general.createdAt|createdAt"
+  pods:            "podsInfo.pods|pods|status.pods"
+  pod_name:        name
+  pod_phase:       "k8sPhase|phase"
+  pod_node:        nodeName
+  pod_completed:   "completedAt|finishedAt"
+  events:          "events|status.events"
+  cpu_requested:   "compute.requestedResources.cpuCores.requested|compute.requestedResources.cpu"
+  memory_requested: "compute.requestedResources.cpuMemory.request|compute.requestedResources.memory"
+  started_reasons: "Started"
+  end_reasons:     "Completed|Succeeded|Failed|BackoffLimitExceeded"
+  scheduling_reasons: "Unschedulable|FailedScheduling"   # inferred: events that explain a wait (S-7)
+  bound_reasons:   "Scheduled|Bound"
+  pull_reasons:    "Pulling"         # inferred: Kubernetes' event while an image downloads
+  pulled_reasons:  "Pulled|Failed|ErrImagePull|BackOff"   # observed: Pulled; the rest inferred
+  crashed_pod_phases: "Error|Failed"
+  # project list --json --raw (2026-10-23). In use per node pool: CPU in millicores, memory in
+  # MB, checked against the running workloads' own figures; no gpu key while none is in use. The
+  # project-level status.quotaStatus is not used: it showed a GPU in use when none was
+  usage_items:     "projects|items"
+  usage_name:      name
+  usage_quota:     "totalResources.gpuQuota"
+  usage_pools:     "status.nodePoolQuotaStatuses"
+  usage_overtime:  "overtimeData"
+
+# Phase names: those the onboarding guide's scripts have met or expect (gpu_ledger.py,
+# _apollo_lib.sh). Evicted and Preempted are inferred: no preemption has been captured yet.
+states:
+  Pending: waiting
+  Queued: waiting
+  Initializing: starting
+  Creating: starting
+  ContainerCreating: starting
+  Resuming: starting
+  Running: running
+  Degraded: running
+  Restarting: restarting
+  Completed: finished
+  Succeeded: finished
+  Failed: failed
+  Error: failed
+  Stopping: stopped                # on the way to Stopped after a suspend, ~20 s (seen live 2026-10-26)
+  Stopped: stopped                 # a stopped workspace reads as suspended (the adapter's rule)
+  Suspended: suspended
+  Deleting: stopped
+  Deleted: stopped
+  Evicted: paused
+  Preempted: paused
+
+# Why a job waits, by the reason of its latest scheduler event (spike S-7 will fill these in).
+waiting_reasons: {}
+
+state_notes:
+  BackoffLimitExceeded: "it kept failing until Run:ai stopped re-creating it ({pods} attempts)"
+
+errors:
+  unreachable: "DNS lookup failed|no such host"                     # VPN down (guide §9, P3)
+  login: "token has expired|Authentication failed|401 Unauthorized"  # sign-in needed (guide §9)
+  not_ready: "not ready to stream|pod is not ready"                  # retry (P4)
+  not_found: "not found"
+
+capabilities:
+  supports_fractions: true
+  has_workspaces: true
+  can_read_quota: true
+  can_submit: true
+  can_stop: true

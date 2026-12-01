@@ -1,0 +1,111 @@
+{
+ "general": {
+  "name": "demo-frac-real",
+  "type": "Training",
+  "phase": "Completed",
+  "project": "test-proj",
+  "createdAt": "2026-09-29T01:30:08.255426Z",
+  "updatedAt": "2026-10-09T04:04:38.691028Z",
+  "submittedBy": "user@example.org"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 0.1
+   },
+   "cpuCores": {
+    "requested": 2
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "16G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 0,
+   "cpuCores": 0,
+   "gpuMemory": "",
+   "cpuMemory": ""
+  }
+ },
+ "podsInfo": {
+  "pods": null,
+  "runningPods": 0
+ },
+ "events": [
+  {
+   "createdAt": "2026-09-29T01:30:13Z",
+   "reason": "SuccessfulCreate",
+   "message": "Created pod: demo-frac-real-0-0"
+  },
+  {
+   "createdAt": "2026-09-29T01:30:13Z",
+   "reason": "Pending",
+   "message": "Job status is Pending"
+  },
+  {
+   "createdAt": "2026-09-29T01:30:17Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-a"
+  },
+  {
+   "createdAt": "2026-09-29T01:30:17Z",
+   "reason": "ContainerCreating",
+   "message": "Job status changed from Pending to ContainerCreating"
+  },
+  {
+   "createdAt": "2026-09-29T01:30:17Z",
+   "reason": "PodGrouperWarning",
+   "message": "Operation cannot be fulfilled on podgroups.scheduling.run.ai \"pg-demo-frac-real-0-0a3c46a7-2a91-4bad-bbeb-e4ee46277414\": the object has been modified; please apply your changes to the latest version and try again"
+  },
+  {
+   "createdAt": "2026-09-29T01:30:17Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/demo-frac-real-0-0 to node node-a at node-pool default"
+  },
+  {
+   "createdAt": "2026-09-29T01:32:36Z",
+   "reason": "Pulled",
+   "message": "Container image \"nvcr.io/nvidia/pytorch:25.06-py3\" already present on machine"
+  },
+  {
+   "createdAt": "2026-09-29T01:32:36Z",
+   "reason": "Created",
+   "message": "Created container: demo-frac-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:32:36Z",
+   "reason": "AddedInterface",
+   "message": "Add eth0 [10.0.0.1/32] from k8s-pod-network"
+  },
+  {
+   "createdAt": "2026-09-29T01:32:38Z",
+   "reason": "Running",
+   "message": "Job status changed from ContainerCreating to Running"
+  },
+  {
+   "createdAt": "2026-09-29T01:32:38Z",
+   "reason": "Started",
+   "message": "Started container demo-frac-real"
+  },
+  {
+   "createdAt": "2026-09-29T01:33:04Z",
+   "reason": "Succeeded",
+   "message": "Job status changed from Running to Succeeded"
+  },
+  {
+   "createdAt": "2026-09-29T01:33:04Z",
+   "reason": "Completed",
+   "message": "RunaiJob completed"
+  },
+  {
+   "createdAt": "2026-09-29T07:36:59Z",
+   "reason": "WorkloadTimeoutApproaching",
+   "message": "Based on the idle GPU timeout configured for your project, as long as the GPU(s) used by demo-frac-real remain idle, the job will be terminated in 5 hours - 59 minutes."
+  }
+ ]
+}

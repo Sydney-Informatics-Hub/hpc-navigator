@@ -1,0 +1,110 @@
+{
+  "assessment": {
+    "hidden": false,
+    "reason": "No verdict: the job is not running",
+    "verdict": null
+  },
+  "can_check_now": false,
+  "checkpoints": [],
+  "job": {
+    "checkpoint": null,
+    "ended_at": "2026-11-05T02:02:07+00:00",
+    "error": "exit code 1",
+    "exit": null,
+    "facts": {
+      "error": "exit code 1",
+      "events": [
+        {
+          "message": null,
+          "reason": "Submitted",
+          "time": "2026-11-05T01:50:27+00:00"
+        },
+        {
+          "message": null,
+          "reason": "Started",
+          "time": "2026-11-05T02:00:27+00:00"
+        },
+        {
+          "message": null,
+          "reason": "Ended",
+          "time": "2026-11-05T02:02:07+00:00"
+        }
+      ],
+      "events_left_out": 0,
+      "parts": [
+        {
+          "ended_at": "2026-11-05T02:02:07+00:00",
+          "exit_code": 1,
+          "kind": "step",
+          "name": "1004.batch",
+          "node": "node-01",
+          "restarts": 0,
+          "started_at": "2026-11-05T02:00:27+00:00",
+          "state": "FAILED"
+        }
+      ],
+      "reason": null,
+      "scheduler_state": "FAILED",
+      "untrusted": true
+    },
+    "gpu": 1.0,
+    "gpu_hours": 0.027778,
+    "gpu_hours_whole": null,
+    "guard": null,
+    "id": "1004",
+    "kind": "job",
+    "name": "test-run",
+    "next_step": "Read the error and its suggested fix",
+    "node": "node-01",
+    "plain": "Stopped with an error: exit code 1",
+    "progress": null,
+    "project": "demo-lab",
+    "record": null,
+    "restarts": 0,
+    "site": "demo",
+    "started_at": "2026-11-05T02:00:27+00:00",
+    "state": "failed",
+    "submitted_at": "2026-11-05T01:50:27+00:00",
+    "verdict": null,
+    "waiting": null
+  },
+  "maintenance": {
+    "notice": {
+      "ends": "2099-10-21T17:00:00Z",
+      "source": "site config",
+      "starts": "2099-10-21T08:00:00Z",
+      "text": "Driver update; running jobs are stopped",
+      "type": "maintenance",
+      "url": null
+    },
+    "safe": null,
+    "text": "The job has ended"
+  },
+  "methods": {
+    "complete": false,
+    "paragraph": "Computations ran on Demo cluster (H200 GPUs), scheduled by fake 23.11.4. The job used 1 GPU for 0.0 h (0.03 GPU-hours). It ran [command: fill in] in [container image and version: fill in] from [code version: fill in].",
+    "record_path": null
+  },
+  "metrics": [],
+  "submitted_by": "jdoe@example.org",
+  "timeline": [
+    {
+      "kind": "submitted",
+      "severity": "info",
+      "text": "Submitted",
+      "time": "2026-11-05T01:50:27+00:00"
+    },
+    {
+      "kind": "started",
+      "severity": "info",
+      "text": "Started",
+      "time": "2026-11-05T02:00:27+00:00"
+    },
+    {
+      "kind": "ended",
+      "severity": "info",
+      "text": "Stopped with an error: exit code 1",
+      "time": "2026-11-05T02:02:07+00:00"
+    }
+  ]
+}

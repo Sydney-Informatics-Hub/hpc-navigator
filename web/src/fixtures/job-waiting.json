@@ -1,0 +1,83 @@
+{
+  "assessment": {
+    "hidden": false,
+    "reason": "No verdict: the job is not running",
+    "verdict": null
+  },
+  "can_check_now": false,
+  "checkpoints": [],
+  "job": {
+    "checkpoint": null,
+    "ended_at": null,
+    "error": null,
+    "exit": null,
+    "facts": {
+      "error": null,
+      "events": [
+        {
+          "message": null,
+          "reason": "Submitted",
+          "time": "2026-11-05T02:40:27+00:00"
+        }
+      ],
+      "events_left_out": 0,
+      "parts": [],
+      "reason": "Resources",
+      "scheduler_state": "PENDING",
+      "untrusted": true
+    },
+    "gpu": 1.0,
+    "gpu_hours": null,
+    "gpu_hours_whole": null,
+    "guard": null,
+    "id": "1002",
+    "kind": "job",
+    "name": "alphafold-batch",
+    "next_step": null,
+    "node": null,
+    "plain": "Waiting for an H200: none is free right now",
+    "progress": null,
+    "project": "demo-lab",
+    "record": null,
+    "restarts": 0,
+    "site": "demo",
+    "started_at": null,
+    "state": "waiting",
+    "submitted_at": "2026-11-05T02:40:27+00:00",
+    "verdict": null,
+    "waiting": "Waiting for an H200: none is free right now"
+  },
+  "maintenance": {
+    "notice": {
+      "ends": "2099-10-21T17:00:00Z",
+      "source": "site config",
+      "starts": "2099-10-21T08:00:00Z",
+      "text": "Driver update; running jobs are stopped",
+      "type": "maintenance",
+      "url": null
+    },
+    "safe": false,
+    "text": "No checkpoint recorded: if it is still running then, it starts again from the beginning"
+  },
+  "methods": {
+    "complete": false,
+    "paragraph": "Computations ran on Demo cluster (H200 GPUs), scheduled by fake 23.11.4. The job used 1 GPU. It ran [command: fill in] in [container image and version: fill in] from [code version: fill in].",
+    "record_path": null
+  },
+  "metrics": [],
+  "submitted_by": "jdoe@example.org",
+  "timeline": [
+    {
+      "kind": "submitted",
+      "severity": "info",
+      "text": "Submitted",
+      "time": "2026-11-05T02:40:27+00:00"
+    },
+    {
+      "kind": "job.waiting",
+      "severity": "info",
+      "text": "Waiting for an H200: none is free right now",
+      "time": "2026-11-05T02:50:29.970000+00:00"
+    }
+  ]
+}

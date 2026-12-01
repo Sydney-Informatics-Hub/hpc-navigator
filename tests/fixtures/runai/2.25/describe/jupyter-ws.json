@@ -1,0 +1,21 @@
+{
+ "general": {
+  "name": "jupyter-ws",
+  "phase": "Stopped",
+  "project": "test-proj",
+  "submittedBy": "user@example.org",
+  "type": "Workspace",
+  "createdAt": "2026-10-10T01:00:00Z"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 0
+   }
+  }
+ },
+ "podsInfo": {
+  "pods": []
+ },
+ "events": []
+}

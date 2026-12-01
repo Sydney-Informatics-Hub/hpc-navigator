@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hpcnav:event:1:payload:agent.action",
+  "title": "agent.action",
+  "description": "A command run through hpcnav, by a researcher (agent null) or an agent app.",
+  "type": "object",
+  "required": [
+    "command"
+  ],
+  "properties": {
+    "command": {
+      "type": "string"
+    },
+    "args": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "estimate_gpu_h": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "result": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "session": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The agent app's session, when it says"
+    }
+  },
+  "additionalProperties": true
+}

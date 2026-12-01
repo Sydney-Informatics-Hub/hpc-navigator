@@ -1,0 +1,82 @@
+{
+  "errors": [],
+  "sites": [
+    {
+      "access": null,
+      "allocation": {
+        "allocation": 150.0,
+        "gpu_hours": 7.797,
+        "gpu_hours_whole": 7.797,
+        "jobs_without_figure": 0,
+        "left": 142.203,
+        "per_day": 1.893,
+        "runs_out": "2027-01-19",
+        "scope": "your own jobs",
+        "since": "2026-11-01",
+        "site": "demo"
+      },
+      "changes": {
+        "adapted": [],
+        "changes": [],
+        "command": "hpcnav adapt start"
+      },
+      "display_name": "Demo cluster",
+      "event_sync": {
+        "added": 0,
+        "error": null,
+        "files": 0,
+        "fix": null,
+        "how": "none",
+        "job": null,
+        "last_at": null,
+        "missing": false,
+        "more": false,
+        "ok": null,
+        "site": "demo",
+        "synced_at": null,
+        "why": "the site config doesn't say CPU-only check jobs are free"
+      },
+      "freshness": {
+        "age_s": 1.1,
+        "error": null,
+        "fetched_at": "2026-11-05T02:50:30.274429+00:00",
+        "fix": null,
+        "ok": true,
+        "site": "demo"
+      },
+      "notices": [
+        {
+          "ends": "2099-10-21T17:00:00Z",
+          "source": "site config",
+          "starts": "2099-10-21T08:00:00Z",
+          "text": "Driver update; running jobs are stopped",
+          "type": "maintenance",
+          "url": null
+        }
+      ],
+      "project_usage": {
+        "error": null,
+        "projects": [
+          {
+            "averages": [],
+            "cpu_cores_in_use": 12.0,
+            "gpu_in_use": 3.0,
+            "gpu_quota": 4.0,
+            "memory_bytes_in_use": 50331648000,
+            "project": "demo-lab",
+            "shared": false
+          }
+        ],
+        "read_at": "2026-11-05T02:50:30.877389+00:00"
+      },
+      "site": "demo",
+      "trust": "draft",
+      "trust_why": "not reviewed by a person yet",
+      "typical_wait": {
+        "jobs": 7,
+        "median_s": 3600.0,
+        "text": "Your jobs waited about 60 min to start (median of 7 in the last 7 days)"
+      }
+    }
+  ]
+}

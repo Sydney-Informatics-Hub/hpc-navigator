@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "tag": {
+          "enum": [
+            "docs",
+            "observed",
+            "confirmed",
+            "inferred"
+          ],
+          "title": "Tag",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "tag"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "$id": "urn:hpcnav:domain:1:glossary",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Generated from hpcnav.domains (WP2.8).",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "definition": {
+        "title": "Definition",
+        "type": "string"
+      },
+      "forms": {
+        "description": "Other spellings, as written",
+        "items": {
+          "type": "string"
+        },
+        "title": "Forms",
+        "type": "array"
+      },
+      "id": {
+        "pattern": "^[a-z0-9][a-z0-9_.-]*$",
+        "title": "Id",
+        "type": "string"
+      },
+      "source": {
+        "$ref": "#/$defs/Source"
+      },
+      "word": {
+        "title": "Word",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "source",
+      "word",
+      "definition"
+    ],
+    "title": "Term",
+    "type": "object"
+  },
+  "title": "HPC Navigator domain pack, glossary.yaml, version 1",
+  "type": "array"
+}
