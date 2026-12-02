@@ -24,8 +24,6 @@ links in both pages so browsers fetch the new files.
 
 ## Still to fill in
 
-- The arXiv link and `eprint` in `index.html` (search for `TODO`), once the preprint has its
-  identifier; add them to the repository's README too.
 - Apollo's numbers (540 researchers, 191 projects, 14 October 2026) are from the paper; update
   them with it.
 
