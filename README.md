@@ -2,13 +2,15 @@
 
 **Let your AI agent run your GPU cluster jobs, with you in charge.**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.00960-b31b1b)](https://arxiv.org/abs/2612.00960)
+[![Website](https://img.shields.io/badge/website-GitHub%20Pages-12627a)](https://sydney-informatics-hub.github.io/hpc-navigator/)
 [![PyPI](https://img.shields.io/pypi/v/hpcnav?label=hpcnav)](https://pypi.org/project/hpcnav/)
 [![CI](https://github.com/Sydney-Informatics-Hub/hpc-navigator/actions/workflows/ci.yml/badge.svg)](https://github.com/Sydney-Informatics-Hub/hpc-navigator/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
-[Website](https://sydney-informatics-hub.github.io/hpc-navigator/) ·
-[Apollo at the University of Sydney](https://sydney-informatics-hub.github.io/hpc-navigator/apollo.html) ·
-Paper: arXiv link to follow
+**[Website](https://sydney-informatics-hub.github.io/hpc-navigator/)** ·
+**[Paper on arXiv](https://arxiv.org/abs/2612.00960)** ·
+[Apollo at the University of Sydney](https://sydney-informatics-hub.github.io/hpc-navigator/apollo.html)
 
 HPC Navigator is a researcher's app between your AI agent and a shared GPU cluster. The agent
 (Claude, Codex or any agent that can run a command) still works out what you ask for. HPC
@@ -214,18 +216,25 @@ Everything runs offline: no cluster, no credentials. See [`CONTRIBUTING.md`](CON
 
 ## Citing
 
-If HPC Navigator helps your research, please cite the paper (its arXiv identifier is to follow):
+If HPC Navigator helps your research, please cite the paper:
+
+> Haan, S. (2026). HPC Navigator: A Researcher's App for Using Shared GPU Clusters with AI
+> Agents. [arXiv:2612.00960](https://arxiv.org/abs/2612.00960).
 
 ```bibtex
 @misc{haan2026hpcnavigator,
   title         = {{HPC Navigator}: A Researcher's App for Using Shared {GPU} Clusters with {AI} Agents},
   author        = {Haan, Sebastian},
   year          = {2026},
-  note          = {Preprint}
+  eprint        = {2612.00960},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  url           = {https://arxiv.org/abs/2612.00960}
 }
 ```
 
 ## Licence
 
 Apache-2.0; see [`LICENSE`](LICENSE). HPC Navigator is developed at the Sydney Informatics Hub, a
-Core Research Facility of the University of Sydney.
+Core Research Facility of the University of Sydney, and described in the paper above
+([arXiv:2612.00960](https://arxiv.org/abs/2612.00960)).
