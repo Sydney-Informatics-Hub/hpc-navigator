@@ -9,14 +9,16 @@
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 
 **[Website](https://sydney-informatics-hub.github.io/hpc-navigator/)** ·
-**[Paper on arXiv](https://arxiv.org/abs/2612.00960)** ·
-[Apollo at the University of Sydney](https://sydney-informatics-hub.github.io/hpc-navigator/apollo.html)
+**[Paper on arXiv](https://arxiv.org/abs/2612.00960)**
 
 HPC Navigator is a researcher's app between your AI agent and a shared GPU cluster. The agent
 (Claude, Codex or any agent that can run a command) still works out what you ask for. HPC
 Navigator gives it tested commands and the cluster's know-how, enforces the rules, records every
 action, and shows you in plain words what your jobs, your GPUs and your agent are doing. There
 is no AI inside, and it works without an agent too.
+
+> **Research prototype.** HPC Navigator is experimental software and not a service of the Sydney
+> Informatics Hub or the University of Sydney.
 
 <p align="center">
   <img src="site/assets/img/dashboard-home.png" width="760" alt="The HPC Navigator dashboard: a request to submit a job on 2 GPUs for about 12 GPU-hours waits for approval with its reasons, above problems ranked by the GPU-hours at stake, each with one next step.">
@@ -111,14 +113,14 @@ Checkpoints that save atomically and resume, progress reports and a Hugging Face
 
 ### Removing it
 
-`hpcnav site alias apollo --remove` (if you made the short command), `uv tool uninstall hpcnav`,
+`hpcnav site alias <name> --remove` (if you made the short command), `uv tool uninstall hpcnav`,
 and delete `~/.hpcnav/` if you want its history gone.
 
 ## Supported clusters
 
 | Scheduler | What works |
 | --- | --- |
-| NVIDIA Run:ai | Everything: reading, submitting, stopping and adapting to new versions. In use on Apollo at the University of Sydney (Run:ai 2.25; 2.24 also has a dialect). |
+| NVIDIA Run:ai | Everything: reading, submitting, stopping and adapting to new versions. In use on a production cluster (Run:ai 2.25; 2.24 also has a dialect). |
 | Slurm, PBS Pro | Read-only probes for setting up a site. No adapter yet, so no queue state and no commands that act. |
 | Any, or none | The guards, progress and efficiency verdicts inside jobs, and your site's facts, docs and contacts. |
 
@@ -140,10 +142,10 @@ agent settings block the common forms, and the hard limits are the scheduler's q
 agent app's deny rules. Whatever an agent reads is sent to its vendor, so projects with
 restricted data need an agent app their institution has approved.
 
-HPC Navigator was built and used on Apollo between September and November 2026. Some parts have
-run live only in part: the guards and verdicts on CPU jobs and GPU fractions, and the approval
-dialog on macOS (on Windows and Linux it is tested offline). How-to pages are tested offline
-only.
+HPC Navigator was built and tested on one production Run:ai cluster between September and
+November 2026. Some parts have run live only in part: the guards and verdicts on CPU jobs and
+GPU fractions, and the approval dialog on macOS (on Windows and Linux it is tested offline).
+How-to pages are tested offline only.
 
 ## Add your cluster or your university
 
@@ -237,4 +239,5 @@ If HPC Navigator helps your research, please cite the paper:
 
 Apache-2.0; see [`LICENSE`](LICENSE). HPC Navigator is developed at the Sydney Informatics Hub, a
 Core Research Facility of the University of Sydney, and described in the paper above
-([arXiv:2612.00960](https://arxiv.org/abs/2612.00960)).
+([arXiv:2612.00960](https://arxiv.org/abs/2612.00960)). It is a research prototype, not a
+service of the Sydney Informatics Hub or the University of Sydney.

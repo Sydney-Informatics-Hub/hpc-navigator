@@ -3,9 +3,8 @@
 The HPC Navigator website, published to GitHub Pages by `.github/workflows/pages.yml`. Plain
 HTML, CSS and JavaScript with no build step:
 
-- `index.html`: the main page, for researchers on any shared GPU cluster
-- `apollo.html`: the page for University of Sydney researchers using Apollo
-- `assets/css/site.css`, `assets/js/site.js`: shared by both pages
+- `index.html`: the page, for researchers on any shared GPU cluster
+- `assets/css/site.css`, `assets/js/site.js`: its styles and script
 - `assets/img/`: the dashboard screenshot (demo data), the favicon and the social preview image
 
 To preview locally:
@@ -20,12 +19,7 @@ not in the page (`uv run python tools/make_fig1.py`).
 
 The pages work without JavaScript; it adds the hero animation, tabs, copy buttons
 and the theme switch. After changing the CSS or JavaScript, raise the `?v=` number on their
-links in both pages so browsers fetch the new files.
-
-## Still to fill in
-
-- Apollo's numbers (540 researchers, 191 projects, 14 October 2026) are from the paper; update
-  them with it.
+links in the page so browsers fetch the new files.
 
 To regenerate `assets/img/og.png`, screenshot the top 1200 × 630 of `index.html` at twice the
 scale, with the header hidden and reduced motion on.

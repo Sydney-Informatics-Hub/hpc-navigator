@@ -139,17 +139,6 @@
     });
   }
 
-  /* ---------- Apollo GPU grid (decorative) ---------- */
-  $$(".gpus").forEach(function (g) {
-    var cells = $$("i", g);
-    if (reduceMotion || cells.length === 0) return;
-    setInterval(function () {
-      var c = cells[Math.floor(Math.random() * cells.length)];
-      if (c.classList.contains("fr")) return;
-      c.classList.toggle("on");
-    }, 1400 + Math.random() * 600);
-  });
-
   /* ---------- Hero illustration ---------- */
   var demo = $("#demo");
   if (!demo) return;
