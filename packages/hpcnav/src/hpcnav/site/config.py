@@ -140,6 +140,25 @@ class Approvals(_Strict):
     """GPU jobs started by agents and still running or waiting."""
 
 
+def cap_approvals(approvals: Approvals, ceiling: Approvals) -> tuple[Approvals, list[str]]:
+    """Approval limits no higher than ``ceiling``, the ones the site was released with.
+
+    The limits are part of the protected core: a user's config, which an agent with file access
+    could edit, may make them stricter but never looser. A raised value is put back to the
+    ceiling, with a warning."""
+    capped: dict[str, float] = {}
+    warnings = []
+    for name in Approvals.model_fields:
+        own, top = getattr(approvals, name), getattr(ceiling, name)
+        if own > top:
+            capped[name] = top
+            warnings.append(
+                f"approvals.{name} is {own:g}, above the released {top:g}: using {top:g} "
+                "(a local config can only lower approval limits)"
+            )
+    return approvals.model_copy(update=capped), warnings
+
+
 class Allocation(_Strict):
     gpu_hours: float | None = None
     period_start: _dt.date | None = None

@@ -8,7 +8,7 @@ trust:
   label: draft                   # community once a person has reviewed this folder; stale is worked out
   verified: null                 # {date, by, platform} once a person has run it on Apollo
 scheduler:
-  type: runai                    # adapter family (the Run:ai adapter is WP1.4, not built yet)
+  type: runai                    # adapter family: the Run:ai adapter, with a dialect per version
   version: "2.25"                # expected; the adapter detects the real one and picks a dialect
   connection: local_cli          # the runai CLI on the laptop, over the university VPN
   cli_paths: ["~/.runai/bin"]    # guide §3: the CLI is often not on a non-interactive PATH

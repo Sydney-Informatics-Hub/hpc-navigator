@@ -85,6 +85,28 @@ def test_a_broken_config_does_not_hide_the_others() -> None:
     assert [c.site for c in resolve_sites(None)] == ["good"]
 
 
+def test_a_users_config_can_lower_approval_limits_but_not_raise_them() -> None:
+    path = add_site("apollo").path
+    data = load_yaml(path.read_text())
+    data["approvals"] = {"max_gpus": 8, "max_gpu_hours": 4, "max_agent_submissions_per_hour": 100}
+    path.write_text(dump_yaml(data))
+    (site,) = configured_sites()
+    assert site.ok and site.config is not None
+    limits = site.config.approvals
+    assert (limits.max_gpus, limits.max_gpu_hours) == (1, 4)
+    assert limits.max_agent_submissions_per_hour == 10
+    capped = [w for w in site.warnings if w.startswith("approvals.")]
+    assert len(capped) == 2 and "max_gpus is 8, above the released 1" in capped[0]
+    assert resolve_sites("apollo")[0].approvals.max_gpus == 1
+
+
+def test_a_site_with_no_reviewed_folder_is_held_to_the_default_limits() -> None:
+    write(user_sites_dir(), minimal(approvals={"max_gpus": 4, "higher_max_gpus": 16}))
+    (site,) = configured_sites()
+    assert site.config is not None
+    assert (site.config.approvals.max_gpus, site.config.approvals.higher_max_gpus) == (1, 4)
+
+
 def test_file_name_must_match_site(tmp_path: Path) -> None:
     path = tmp_path / "other.yaml"
     path.write_text(dump_yaml(minimal("mini")))
