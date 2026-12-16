@@ -142,7 +142,7 @@ word: you judge, from the facts.
 - `hpcnav access`: How to get an account and an allocation at your sites, and who to ask.
 - `hpcnav adapt apply`: Ask to apply the tested candidate as a local override; waits for approval.
 - `hpcnav adapt list`: What is adapted locally, and the adaptations under way.
-- `hpcnav adapt share`: Write the tested dialect and recordings into a new branch; never pushes.
+- `hpcnav adapt share`: Write the tested dialect into a new branch for a pull request; never pushes.
 - `hpcnav adapt start`: Start adapting: record the cluster for a new dialect, or (--kind) a data addition.
 - `hpcnav adapt test`: Test the candidate: schema, protected core, contract suite, a free CPU-only job.
 - `hpcnav adapt undo`: Stop using a locally adapted dialect (default: the newest); no approval needed.

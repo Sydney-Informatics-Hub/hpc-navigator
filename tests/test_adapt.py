@@ -452,7 +452,7 @@ def test_share_writes_a_branch_and_pushes_nothing(tmp_path: Path) -> None:
         check=True,
     ).stdout.split()
     assert "packages/hpcnav/src/hpcnav/adapters/runai/dialects/2.27.yaml" in files
-    assert "tests/fixtures/runai/2.27/version.txt" in files
+    assert not [f for f in files if "fixtures" in f or "recordings" in f]  # they stay local
     remotes = subprocess.run(["git", "-C", str(repo), "remote"], capture_output=True, text=True)
     assert remotes.stdout == ""
     assert (

@@ -1,8 +1,8 @@
 # Agent files and recommended settings
 
-Generated for Apollo by `hpcnav agent-files --site apollo --no-domains --out agent-settings`:
+Generated for Apollo by `uv run python tools/write_agent_settings.py`:
 don't edit these files; change `agent-guide/generic.md` or `sites/apollo/pack/` and regenerate (how-to pages: `agent-guide/howto/` and the pack's `howto/`; `hpcnav setup` installs them, and `hpcnav agent-files --install` again after a change)
-(a test fails if they drift). For another site, run the same command with `--site`. Your own
+(a test fails if they drift). For another site: `hpcnav agent-files --site SITE --out DIR`. Your own
 copy, made without `--no-domains`, also carries the domain packs you turned on
 (`hpcnav domain on NAME`), such as bioinformatics.
 

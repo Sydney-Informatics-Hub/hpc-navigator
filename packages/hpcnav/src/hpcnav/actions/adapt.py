@@ -6,7 +6,7 @@ contract suite on the recordings, every recorded workload read without an unknow
 state, and one free CPU-only job submitted and stopped where those are free); ``apply`` asks
 for the researcher's approval, and approving installs it as a local override; ``undo`` goes
 back to the released dialect, with no approval: it only returns to what was released.
-``share`` writes the dialect and recordings into a branch of a checkout, never pushing.
+``share`` writes the dialect into a branch of a checkout, never the recordings, never pushing.
 
 Part 2: ``start --kind KIND --name NAME`` makes a work folder for a data addition instead (a
 known error, a fact, a template, a GPU preset, transfer settings, a job setting); the same
@@ -702,9 +702,10 @@ def share(
     name: str | None = None,
     args: Sequence[str] = (),
 ) -> Outcome:
-    """Write the tested dialect and its recordings (or a tested data addition) into a new
-    branch of a checkout of HPC Navigator, for a pull request. Never pushes: proposing it is
-    the researcher's step."""
+    """Write the tested dialect (or a tested data addition) into a new branch of a checkout of
+    HPC Navigator, for a pull request. The recordings stay on this computer: even with names
+    removed they show what the researcher and their colleagues run. Never pushes: proposing it
+    is the researcher's step."""
     with _recorded(ctx, "adapt share", reason, args) as rec:
         reason = _need_reason(reason)
         folder = _folder(ctx, name)
@@ -733,21 +734,17 @@ def share(
                     "its authors instead"
                 ) from exc
             branch = f"adapt/{ctx.site.site}-{a.family}-{report['name']}"
-            what = f"the {report['name']} dialect and its recordings"
+            what = f"the {report['name']} dialect"
             dialect_rel = Path("packages/hpcnav/src/hpcnav") / dialects / f"{report['name']}.yaml"
-            fixtures_rel = Path("tests/fixtures") / a.family / report["name"]
 
             def write(tree: Path) -> list[str]:
                 (tree / dialect_rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(folder / "candidate.yaml", tree / dialect_rel)
-                if (tree / fixtures_rel).exists():
-                    shutil.rmtree(tree / fixtures_rel)
-                shutil.copytree(folder / "recordings", tree / fixtures_rel)
-                return [str(dialect_rel), str(fixtures_rel)]
+                return [str(dialect_rel)]
 
             todo = (
-                "expected states for the new fixtures in the contract test, and verification "
-                "on the cluster by a person"
+                "small made-up fixtures and their expected states for the contract test, and "
+                "verification on the cluster by a person"
             )
         with tempfile.TemporaryDirectory(prefix="hpcnav-share-") as tmp:
             tree = Path(tmp) / "tree"
