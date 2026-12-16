@@ -120,7 +120,7 @@ and delete `~/.hpcnav/` if you want its history gone.
 
 | Scheduler | What works |
 | --- | --- |
-| NVIDIA Run:ai | Everything: reading, submitting, stopping and adapting to new versions. In use on a production cluster (Run:ai 2.25; 2.24 also has a dialect). |
+| NVIDIA Run:ai | Everything: reading, submitting, stopping and adapting to new versions. In use on a production cluster (Run:ai 2.26; 2.24 and 2.25 also have dialects). |
 | Slurm, PBS Pro | Read-only probes for setting up a site. No adapter yet, so no queue state and no commands that act. |
 | Any, or none | The guards, progress and efficiency verdicts inside jobs, and your site's facts, docs and contacts. |
 

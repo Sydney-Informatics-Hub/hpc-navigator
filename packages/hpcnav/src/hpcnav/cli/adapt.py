@@ -140,7 +140,7 @@ def adapt_share(
     as_json: bool,
     agent: str | None,
 ) -> None:
-    """Write the tested dialect and recordings into a new branch; never pushes."""
+    """Write the tested dialect into a new branch for a pull request; never pushes."""
     from hpcnav.actions import adapt as a
 
     args = _args(name=name, repo=repo, site=site)

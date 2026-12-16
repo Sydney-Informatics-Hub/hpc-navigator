@@ -1,6 +1,6 @@
-"""Removing names from recordings (``hpcnav site record``, §5B.4): what an agent reads, and
-what ``hpcnav adapt share`` may offer upstream, has no real users, projects, workloads, nodes,
-hosts, addresses or tokens.
+"""Removing names from recordings (``hpcnav site record``, §5B.4): what an agent reads has no
+real users, projects, workloads, hosts, addresses or tokens. Other details can remain (folders,
+user ids, nodes named in messages), so recordings stay on this computer.
 
 Each real name gets one placeholder and keeps it in every file, so a recording still replays:
 the workload a list names is the one whose describe file has its placeholder for a name.

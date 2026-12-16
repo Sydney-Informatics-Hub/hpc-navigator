@@ -104,13 +104,13 @@ def test_unknown_project(apollo: Path) -> None:
 def test_newer_version_warns(apollo: Path, tmp_path: Path) -> None:
     newer = tmp_path / "newer"
     shutil.copytree(FIXTURES, newer)
-    (newer / "version.txt").write_text("runai-cli/2.26.3 sdk/2.120.0\n")
+    (newer / "version.txt").write_text("runai-cli/2.27.3 sdk/2.120.0\n")
     replay_stub.install_shim(
         Path(load_yaml(apollo.read_text())["scheduler"]["cli_paths"][0]), newer, tmp_path / "s2"
     )
     code, data = doctor()
     check = by_id(data)["scheduler-version"]
-    assert code == 1 and check["status"] == "warn" and "using the 2.25 dialect" in check["message"]
+    assert code == 1 and check["status"] == "warn" and "using the 2.26 dialect" in check["message"]
 
 
 def test_environments_never_checked_then_checked(apollo: Path) -> None:

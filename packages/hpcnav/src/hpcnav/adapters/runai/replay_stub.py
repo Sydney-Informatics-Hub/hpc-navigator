@@ -27,6 +27,7 @@ standard suspend`` and ``workspace suspend`` set it to Stopped.
 
 Environment: FAKE_RUNAI_FIXTURES (the folder), FAKE_RUNAI_STATE (calls.jsonl and counters),
 FAKE_RUNAI_STOPPING_READS (a suspended job lists as Stopping this many times, then Stopped),
+FAKE_RUNAI_CREATING_SUSPENDS (a suspend is refused this many times, as for a Creating workload),
 FAKE_RUNAI_FAIL (``dns`` or ``auth``: every call but whoami fails as with the VPN down or an
 expired sign-in, as P3 describes), FAKE_RUNAI_LOGS_NOT_READY (logs answer "not ready to stream"
 this many times first). Standard library only, so it starts fast.
@@ -120,6 +121,15 @@ def main(argv: "list[str]") -> int:
             jobs[name] = {"argv": [], "phase": "Running", "at": None, "recorded": True}
         if name not in jobs:
             return _fail(f"Error: workload '{name}' not found")
+        # 2.26 refuses while the workload is being created (seen live 2026-12-16)
+        refused = int(jobs[name].get("refused") or 0)  # type: ignore[call-overload]
+        if refused < int(os.environ.get("FAKE_RUNAI_CREATING_SUSPENDS") or 0):
+            jobs[name]["refused"] = refused + 1
+            (state / "jobs.json").write_text(json.dumps(jobs))
+            return _fail(
+                "Error: failed to suspend workload. suspend request is not permitted for "
+                "Creating workloads"
+            )
         # Run:ai reads Stopping for a while first (seen live 2026-10-26)
         reads = int(os.environ.get("FAKE_RUNAI_STOPPING_READS") or 0)
         jobs[name].update({"phase": "Stopping" if reads else "Stopped", "stopping": reads})

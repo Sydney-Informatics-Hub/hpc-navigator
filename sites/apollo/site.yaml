@@ -9,7 +9,7 @@ trust:
   verified: null                 # {date, by, platform} once a person has run it on Apollo
 scheduler:
   type: runai                    # adapter family: the Run:ai adapter, with a dialect per version
-  version: "2.25"                # expected; the adapter detects the real one and picks a dialect
+  version: "2.26"                # expected; the adapter detects the real one and picks a dialect
   connection: local_cli          # the runai CLI on the laptop, over the university VPN
   cli_paths: ["~/.runai/bin"]    # guide §3: the CLI is often not on a non-interactive PATH
   projects: []                   # your Run:ai project(s): see `runai project list` (guide §3)

@@ -111,6 +111,8 @@ class RunaiAdapter(DialectAdapter):
     extension_schema: ClassVar[Path | None] = HERE / "extension.schema.json"
     LOG_RETRIES: ClassVar[int] = 6
     LOG_RETRY_S: ClassVar[float] = 5.0
+    STOP_RETRIES: ClassVar[int] = 12
+    STOP_RETRY_S: ClassVar[float] = 5.0
 
     def __init__(self, site: SiteConfig, connection: Connection | None, **kwargs: Any) -> None:
         super().__init__(site, connection, **kwargs)
@@ -712,10 +714,18 @@ class RunaiAdapter(DialectAdapter):
         return State.SUSPENDED
 
     def _act(self, command: str, job_id: str, project: str) -> None:
+        """Suspend it, waiting up to a minute while Run:ai is still creating it: 2.26 refuses a
+        suspend for the first seconds after a submit (seen live 2026-12-16)."""
         argv = self.dialect.command(command, job=job_id, project=project)
-        result = self._run(argv)
-        if not result.ok:
-            raise AdapterError(f"Run:ai did not suspend {job_id}: {_error_text(result)}")
+        for attempt in range(self.STOP_RETRIES + 1):
+            result = self._run(argv)
+            if result.ok:
+                return
+            if not self._matches("stop_too_soon", result.stderr + result.stdout):
+                break
+            if attempt < self.STOP_RETRIES:
+                time.sleep(self.STOP_RETRY_S)
+        raise AdapterError(f"Run:ai did not suspend {job_id}: {_error_text(result)}")
 
     def _locate(self, job_id: str) -> tuple[str, str]:
         """(``job`` or ``workspace``, project) of a workload, from the lists."""

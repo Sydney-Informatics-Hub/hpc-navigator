@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 from hpcnav import actions
 from hpcnav.actions import ActionRefused, Context
+from hpcnav.adapters.base import AdapterError
 from hpcnav.adapters.runai import RunaiAdapter, replay_stub
 from hpcnav.agents import AgentInfo
 from hpcnav.cluster import open_adapter
@@ -586,6 +587,35 @@ def test_runai_stop_suspends_and_keeps_the_workload(tmp_path: Path) -> None:
     assert calls[-1][:4] == ["training", "standard", "suspend", "t-stop"]
     assert not [c for c in calls if "delete" in c]
     assert {j.name: j for j in a.list_jobs()}["t-stop"].state.value == "stopped"
+
+
+def test_runai_stop_waits_while_the_workload_is_being_created(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Run:ai 2.26 refuses a suspend for the first seconds after a submit (2026-12-16): where the
+    dialect knows that answer the stop tries again, and it gives up with Run:ai's own words."""
+    monkeypatch.setattr(RunaiAdapter, "STOP_RETRY_S", 0)
+    monkeypatch.setenv("FAKE_RUNAI_CREATING_SUSPENDS", "3")
+
+    def suspends() -> int:
+        calls = (tmp_path / "state" / "calls.jsonl").read_text().splitlines()
+        return sum(json.loads(x)[:3] == ["training", "standard", "suspend"] for x in calls)
+
+    a = runai_adapter(tmp_path)
+    a.submit(spec(name="t-unknown", extensions=IMAGE))
+    with pytest.raises(AdapterError, match="not permitted for Creating workloads"):
+        a.stop("t-unknown")  # the 2.25 dialect has no such pattern: no second try
+    assert suspends() == 1
+
+    monkeypatch.setitem(a.dialect.errors, "stop_too_soon", "suspend request is not permitted for")
+    a.submit(spec(name="t-early", extensions=IMAGE))
+    assert a.stop("t-early").value == "suspended" and suspends() == 1 + 4
+
+    monkeypatch.setenv("FAKE_RUNAI_CREATING_SUSPENDS", "99")
+    a.submit(spec(name="t-stuck", extensions=IMAGE))
+    with pytest.raises(AdapterError, match="not permitted for Creating workloads"):
+        a.stop("t-stuck")
+    assert suspends() == 5 + RunaiAdapter.STOP_RETRIES + 1
 
 
 def test_the_packed_wrapper_is_the_real_one_without_comments() -> None:
