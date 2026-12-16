@@ -5,4 +5,4 @@ Core code (everything here except ``adapters/``, which holds only the interface 
 through entry points.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
