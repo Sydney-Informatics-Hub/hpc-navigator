@@ -20,7 +20,14 @@ from typing import Literal
 
 from hpcnav import plugins
 from hpcnav.resources import home, sites_dir
-from hpcnav.site.config import SiteConfig, SiteConfigError, load_site_config, parse_site_config
+from hpcnav.site.config import (
+    Approvals,
+    SiteConfig,
+    SiteConfigError,
+    cap_approvals,
+    load_site_config,
+    parse_site_config,
+)
 from hpcnav.site.hooks import SiteHooks, load_hooks
 from hpcnav.site.pack import Pack, PackError, load_pack
 
@@ -36,6 +43,7 @@ __all__ = [
     "load_site_config",
     "local_sites_dir",
     "parse_site_config",
+    "released_approvals",
     "resolve_sites",
     "site_folder",
     "site_hooks",
@@ -158,8 +166,27 @@ def configured_sites() -> list[ConfiguredSite]:
             from hpcnav.adapt.additions import overlay_site  # approved presets, transfer (WP2.7)
 
             entry.config = overlay_site(entry.config)
+            approvals, capped = cap_approvals(
+                entry.config.approvals, released_approvals(entry.config.site)
+            )
+            entry.config = entry.config.model_copy(update={"approvals": approvals})
+            entry.warnings += capped
         out.append(entry)
     return out
+
+
+def released_approvals(name: str) -> Approvals:
+    """The approval limits a site was released with: those in its reviewed folder (bundled or
+    packaged), else the defaults. A folder made on this machine is as easy to edit as the
+    user's config, so it sets no limits of its own."""
+    if site_origin(name) in ("bundled", "package"):
+        folder = site_folder(name)
+        if folder is not None:
+            try:
+                return load_site_config(folder / "site.yaml")[0].approvals
+            except SiteConfigError:
+                pass
+    return Approvals()
 
 
 @dataclass(frozen=True)
