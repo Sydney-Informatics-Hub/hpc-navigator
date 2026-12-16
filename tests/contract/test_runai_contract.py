@@ -19,6 +19,12 @@ FIXTURES = REPO / "tests" / "fixtures" / "runai"
 NOW = datetime(2026, 10, 14, 9, 0, tzinfo=UTC)
 
 EXPECTED: dict[str, dict[str, State]] = {
+    "2.26": {
+        "running-1": State.RUNNING,
+        "check-done": State.FINISHED,
+        "check-stopped": State.STOPPED,
+        "demo-ws-real": State.SUSPENDED,
+    },
     "2.25": {
         "running-1": State.RUNNING,
         "stuck-start": State.STUCK_STARTING,
@@ -39,9 +45,13 @@ EXPECTED: dict[str, dict[str, State]] = {
         "train-crashing": State.FAILED,
     },
 }
-RUNNING = {"2.25": "running-1", "2.24": "train-long"}
-GPU_HOURS = {"2.25": {"running-1": 2.0}, "2.24": {"train-long": 6.0}}
-PROJECT = {"2.25": "test-proj", "2.24": "example-project"}
+RUNNING = {"2.26": "running-1", "2.25": "running-1", "2.24": "train-long"}
+GPU_HOURS = {
+    "2.26": {"running-1": 2.0},
+    "2.25": {"running-1": 2.0},
+    "2.24": {"train-long": 6.0},
+}
+PROJECT = {"2.26": "test-proj", "2.25": "test-proj", "2.24": "example-project"}
 
 
 def make_adapter(tmp_path: Path, version: str) -> RunaiAdapter:

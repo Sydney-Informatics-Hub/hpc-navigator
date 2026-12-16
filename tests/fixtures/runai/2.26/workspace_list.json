@@ -1,0 +1,77 @@
+{
+ "workloads": [
+  {
+   "name": "demo-ws-real",
+   "type": "Workspace",
+   "phase": "Stopped",
+   "projectName": "test-proj",
+   "createdAt": "2026-09-29T01:17:32.630562Z",
+   "phaseUpdatedAt": "2026-09-30T12:15:54.133679Z",
+   "preemptible": false,
+   "runningPods": 0,
+   "requestedPods": {
+    "number": 1
+   },
+   "totalPendingTimeSeconds": 4,
+   "totalRunningTimeSeconds": 6382,
+   "workloadRequestedResources": {
+    "cpu": {
+     "request": 8
+    },
+    "cpuMemory": {
+     "request": "32G"
+    }
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-09-30T12:15:54Z",
+     "message": "Job suspended",
+     "status": "True",
+     "type": "Suspended"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:17:33Z",
+     "status": "False",
+     "type": "Failed"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:17:33Z",
+     "status": "False",
+     "type": "Succeeded"
+    },
+    {
+     "lastTransitionTime": "2026-09-30T11:11:56Z",
+     "status": "False",
+     "type": "Pending"
+    },
+    {
+     "lastTransitionTime": "2026-09-30T12:15:53Z",
+     "message": "job suspended",
+     "status": "False",
+     "type": "Ready"
+    },
+    {
+     "lastTransitionTime": "2026-09-30T12:15:54Z",
+     "reason": "InSuspendedPhase",
+     "status": "False",
+     "type": "Initialized"
+    },
+    {
+     "lastTransitionTime": "2026-09-29T01:17:33Z",
+     "status": "False",
+     "type": "Degraded"
+    },
+    {
+     "lastTransitionTime": "2026-09-30T11:11:56Z",
+     "status": "True",
+     "type": "LastReconcileSucceeded"
+    }
+   ],
+   "actionsSupport": {
+    "delete": true,
+    "suspend": true
+   },
+   "submittedBy": "user@example.org"
+  }
+ ]
+}

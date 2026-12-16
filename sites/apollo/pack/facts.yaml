@@ -1,6 +1,6 @@
 - id: scheduler
-  statement: Kubernetes scheduled by NVIDIA Run:ai 2.25; CLI runai-cli/2.25.28
-  source: {tag: observed, date: "2026-10-14", platform: "Run:ai 2.25, driver 580.173.02"}
+  statement: Kubernetes scheduled by NVIDIA Run:ai 2.26; CLI runai-cli/2.26.74
+  source: {tag: observed, date: "2026-12-16", platform: "Run:ai 2.26"}
 - id: driver
   statement: NVIDIA driver 580.173.02 since the October 2026 upgrade (550.163.01 before it; the upgrade notice said 580.82.07, which the GPUs never reported)
   source: {tag: observed, date: "2026-10-26", platform: "Run:ai 2.25", command: "nvidia-smi in a 0.1-GPU job"}

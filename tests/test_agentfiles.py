@@ -128,8 +128,7 @@ def test_committed_agent_settings_are_up_to_date(tmp_path: Path) -> None:
     for p in paths:
         committed = REPO / "agent-settings" / p.relative_to(tmp_path)
         assert committed.exists() and committed.read_text() == p.read_text(), (
-            f"{committed} is out of date: run "
-            "hpcnav agent-files --site apollo --no-domains --out agent-settings"
+            f"{committed} is out of date: run uv run python tools/write_agent_settings.py"
         )
 
 
