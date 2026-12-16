@@ -1,0 +1,97 @@
+{
+ "workloads": [
+  {
+   "name": "check-done",
+   "type": "Training",
+   "phase": "Completed",
+   "projectName": "test-proj",
+   "createdAt": "2026-12-16T04:07:40.125688Z",
+   "completedAt": "2026-12-16T04:17:57.796912Z",
+   "phaseUpdatedAt": "2026-12-16T04:17:57.796912Z",
+   "preemptible": true,
+   "runningPods": 0,
+   "requestedPods": {
+    "completions": 1,
+    "parallelism": 1
+   },
+   "totalPendingTimeSeconds": 7,
+   "totalRunningTimeSeconds": 600,
+   "workloadRequestedResources": {
+    "cpu": {
+     "request": 1
+    },
+    "cpuMemory": {
+     "request": "2G"
+    }
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-16T04:17:57Z",
+     "message": "Reached expected number of succeeded pods",
+     "reason": "CompletionsReached",
+     "status": "True",
+     "type": "SuccessCriteriaMet"
+    },
+    {
+     "lastTransitionTime": "2026-12-16T04:17:57Z",
+     "message": "Reached expected number of succeeded pods",
+     "reason": "CompletionsReached",
+     "status": "True",
+     "type": "Complete"
+    }
+   ],
+   "actionsSupport": {
+    "delete": true,
+    "suspend": true
+   },
+   "submittedBy": "user@example.org"
+  },
+  {
+   "name": "check-stopped",
+   "type": "Training",
+   "phase": "Stopped",
+   "projectName": "test-proj",
+   "createdAt": "2026-12-16T04:19:42.06733Z",
+   "phaseUpdatedAt": "2026-12-16T04:19:59.066131Z",
+   "preemptible": true,
+   "runningPods": 0,
+   "requestedPods": {
+    "completions": 1,
+    "parallelism": 1
+   },
+   "totalPendingTimeSeconds": 4,
+   "totalRunningTimeSeconds": 5,
+   "workloadRequestedResources": {
+    "cpu": {
+     "request": 1
+    },
+    "cpuMemory": {
+     "request": "2G"
+    }
+   },
+   "conditions": [
+    {
+     "lastTransitionTime": "2026-12-16T04:19:59Z",
+     "message": "Job suspended",
+     "reason": "JobSuspended",
+     "status": "True",
+     "type": "Suspended"
+    }
+   ],
+   "actionsSupport": {
+    "delete": true,
+    "suspend": true
+   },
+   "submittedBy": "user@example.org"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000000",
+   "name": "running-1",
+   "type": "Training",
+   "phase": "Running",
+   "projectName": "test-proj",
+   "submittedBy": "user@example.org",
+   "createdAt": "2026-10-14T06:58:00Z"
+  }
+ ]
+}

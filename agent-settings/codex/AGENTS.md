@@ -218,7 +218,7 @@ Know-how for the work around a job, bundled with these instructions. Read the pa
 
 ## This site: Apollo, University of Sydney
 
-- Scheduler: runai 2.25, reached by local_cli; trust label: draft.
+- Scheduler: runai 2.26, reached by local_cli; trust label: draft.
 - GPU driver: 580.173.02; GPUs: H200.
 - CPU-only jobs are free against the GPU allocation; GPU jobs are not (ask first).
 - Docs (guide): https://sydney-informatics-hub.github.io/gpu-cluster-onboarding-guide/
@@ -260,7 +260,7 @@ Known errors: `hpcnav logs` explains the 21 this site knows; their causes and fi
 
 ### Facts
 
-- Kubernetes scheduled by NVIDIA Run:ai 2.25; CLI runai-cli/2.25.28 (observed, 2026-10-14).
+- Kubernetes scheduled by NVIDIA Run:ai 2.26; CLI runai-cli/2.26.74 (observed, 2026-12-16).
 - NVIDIA driver 580.173.02 since the October 2026 upgrade (550.163.01 before it; the upgrade notice said 580.82.07, which the GPUs never reported) (observed, 2026-10-26).
 - No SSH, no login node, no Slurm, no Apptainer and no sudo in containers (docs).
 - GPUs include H200 with 141 GB (docs).

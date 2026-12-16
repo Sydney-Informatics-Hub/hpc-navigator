@@ -155,13 +155,13 @@ def test_version_picks_a_dialect_and_warns_for_newer(runai: RunaiAdapter, tmp_pa
     assert runai.version() == "2.25.28" and runai.version_warning is None
     newer = tmp_path / "newer"
     shutil.copytree(FIXTURES / "2.25", newer)
-    (newer / "version.txt").write_text("Version: 2.26.1\n")
+    (newer / "version.txt").write_text("Version: 2.27.1\n")
     adapter = make_adapter(tmp_path / "n", "2.25")
     from hpcnav.adapters.runai import replay_stub
 
     replay_stub.install_shim(tmp_path / "n" / "bin", newer, tmp_path / "n" / "state")
-    assert adapter.version() == "2.26.1"
-    assert adapter.version_warning == "no dialect for version 2.26.1; using the 2.25 dialect"
+    assert adapter.version() == "2.27.1"
+    assert adapter.version_warning == "no dialect for version 2.27.1; using the 2.26 dialect"
 
 
 def test_projects_must_be_configured(runai: RunaiAdapter) -> None:

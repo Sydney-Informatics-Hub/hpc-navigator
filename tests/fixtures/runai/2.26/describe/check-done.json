@@ -1,0 +1,78 @@
+{
+ "general": {
+  "name": "check-done",
+  "type": "Training",
+  "phase": "Completed",
+  "project": "test-proj",
+  "createdAt": "2026-12-16T04:07:40.125688Z",
+  "updatedAt": "2026-12-16T04:17:57.797002Z",
+  "submittedBy": "user@example.org"
+ },
+ "compute": {
+  "requestedResources": {
+   "gpuCompute": {
+    "requested": 0
+   },
+   "cpuCores": {
+    "requested": 1
+   },
+   "gpuMemory": {
+    "request": "",
+    "limit": ""
+   },
+   "cpuMemory": {
+    "request": "2G",
+    "limit": ""
+   }
+  },
+  "allocatedResources": {
+   "gpuCompute": 0,
+   "cpuCores": 0,
+   "gpuMemory": "",
+   "cpuMemory": ""
+  }
+ },
+ "podsInfo": {
+  "pods": [
+   {
+    "name": "check-done-r4dqt",
+    "nodeName": "node-a",
+    "completedAt": "2026-12-16T04:17:54Z",
+    "k8sPhase": "Succeeded"
+   }
+  ],
+  "runningPods": 0
+ },
+ "events": [
+  {
+   "createdAt": "2026-12-16T04:07:52Z",
+   "reason": "Scheduled",
+   "message": "Successfully assigned pod runai-test-proj/check-done-r4dqt to node node-a at node-pool default"
+  },
+  {
+   "createdAt": "2026-12-16T04:07:52Z",
+   "reason": "Bound",
+   "message": "Pod bound successfully to node node-a"
+  },
+  {
+   "createdAt": "2026-12-16T04:07:53Z",
+   "reason": "AddedInterface",
+   "message": "Add eth0 [10.0.0.1/32] from k8s-pod-network"
+  },
+  {
+   "createdAt": "2026-12-16T04:07:53Z",
+   "reason": "Pulled",
+   "message": "Container image \"nvcr.io/nvidia/pytorch:25.06-py3\" already present on machine"
+  },
+  {
+   "createdAt": "2026-12-16T04:07:53Z",
+   "reason": "Created",
+   "message": "Created container: check-done"
+  },
+  {
+   "createdAt": "2026-12-16T04:07:54Z",
+   "reason": "Started",
+   "message": "Started container check-done"
+  }
+ ]
+}

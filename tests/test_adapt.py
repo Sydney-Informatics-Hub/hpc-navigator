@@ -1,6 +1,6 @@
 """Self-adaptation (WP2.7, part 1): noticing a changed cluster, recording it with names removed,
 testing a drafted dialect, applying it with one approval, undoing it, and the protected core
-nothing adapted can reach. The changed cluster is Run:ai "2.26" as the tests stand it in: the
+nothing adapted can reach. The changed cluster is Run:ai "2.27" as the tests stand it in: the
 2.25 recordings with the phase renamed, one state 2.25 never had, and real-looking names."""
 
 from __future__ import annotations
@@ -48,9 +48,9 @@ def yes(text: str) -> Any:
 
 
 def changed_cluster(tmp_path: Path) -> Path:
-    out = tmp_path / "cluster-2.26"
+    out = tmp_path / "cluster-2.27"
     shutil.copytree(FIXTURES / "2.25", out)
-    (out / "version.txt").write_text("runai-cli/2.26.3 sdk/2.120.0\n")
+    (out / "version.txt").write_text("runai-cli/2.27.3 sdk/2.120.0\n")
     for p in out.rglob("*"):
         if p.is_file():
             text = p.read_text().replace("user@example.org", REAL_USER)
@@ -89,7 +89,7 @@ def site_config(tmp_path: Path, fixtures: Path, version: str = "2.25") -> Any:
                 "version": version,
                 "connection": "local_cli",
                 "cli_paths": [str(bin_dir)],
-                "projects": [REAL_PROJECT if "2.26" in fixtures.name else "test-proj"],
+                "projects": [REAL_PROJECT if "2.27" in fixtures.name else "test-proj"],
                 "free_cpu_jobs": True,
             },
             "gpu_types": [{"name": "H200"}],
@@ -134,8 +134,8 @@ def test_a_version_without_a_dialect_reads_on_but_does_not_act(tmp_path: Path) -
     cfg = site_config(tmp_path, changed_cluster(tmp_path))
     a = opener(cfg)
     before = a.capabilities.can_submit
-    assert a.version() == "2.26.3" and before
-    assert a.version_warning == "no dialect for version 2.26.3; using the 2.25 dialect"
+    assert a.version() == "2.27.3" and before
+    assert a.version_warning == "no dialect for version 2.27.3; using the 2.26 dialect"
     assert not a.capabilities.can_submit and not a.capabilities.can_stop
     assert a.capabilities.can_list
     with Store() as store, pytest.raises(ActionRefused) as refused:
@@ -153,14 +153,14 @@ def test_drift_is_noticed_named_and_kept_for_one_alert(tmp_path: Path) -> None:
     a.version()
     a.list_jobs()
     found = a.drift.take()
-    assert found["version"] == {"detected": "2.26.3", "nearest": "2.25"}
+    assert found["version"] == {"detected": "2.27.3", "nearest": "2.26"}
     assert {"list_phase", "phase"} <= set(found["fields"])
     assert "workloadPhase" in found["fields"]["list_phase"]
     assert a.drift.take()["fields"] == {}  # taken
     with Store() as store:
         d = adapt.note(store, "apollo", found)
         title = adapt.drift_title(d, "Apollo")
-        assert title.startswith("Apollo changed: the scheduler is now version 2.26.3")
+        assert title.startswith("Apollo changed: the scheduler is now version 2.27.3")
         assert "fields not found in the scheduler's output (list_phase, phase)" in title
         view = SiteView(cfg, store, opener)
         candidates, _ = alerts.evaluate(view, advice=True)
@@ -193,7 +193,7 @@ def test_doctor_says_what_changed_and_how_to_adapt(tmp_path: Path) -> None:
     assert by_id["cluster-changes"].status == "warn"
     assert "list_phase" in by_id["cluster-changes"].message
     assert by_id["cluster-changes"].fix == adapt.ASK
-    assert report.drift and report.drift["version"]["detected"] == "2.26.3"
+    assert report.drift and report.drift["version"]["detected"] == "2.27.3"
 
 
 # Recording with names removed
@@ -240,8 +240,8 @@ def test_site_record_removes_names_and_still_replays(tmp_path: Path) -> None:
     with Store() as store:
         data = adapt_actions.record(context(store, cfg))
     folder = Path(data["recordings"])
-    assert folder == override_dir("apollo").parents[2] / "adapt/apollo/2.26/recordings"
-    assert data["projects"] == ["proj-1"] and data["version"] == "2.26.3"
+    assert folder == override_dir("apollo").parents[2] / "adapt/apollo/2.27/recordings"
+    assert data["projects"] == ["proj-1"] and data["version"] == "2.27.3"
     every = "".join(p.read_text() for p in folder.rglob("*") if p.is_file())
     for real in (REAL_USER, REAL_PROJECT, REAL_NODE, "colleague@example.org", "running-1"):
         assert real not in every, real
@@ -317,13 +317,13 @@ def test_adapt_round_trip(tmp_path: Path) -> None:
     cfg = site_config(tmp_path, cluster)
     with Store() as store:
         ctx = context(store, cfg)
-        started = adapt_actions.start(ctx, "Apollo moved to 2.26")
+        started = adapt_actions.start(ctx, "Apollo moved to 2.27")
         folder = Path(started.details["folder"])
         found = started.details["differences"]
-        assert any("2.26.3" in w for w in found["noticed"])
+        assert any("2.27.3" in w for w in found["noticed"])
         assert {"list_phase", "phase"} <= set(found["fields_not_found"])
         candidate = folder / "candidate.yaml"
-        assert 'name: "2.26"' in candidate.read_text()
+        assert 'name: "2.27"' in candidate.read_text()
         assert (folder / "TASK.md").read_text().startswith("# Adapt HPC Navigator to Apollo")
 
         # untouched, the candidate reads too little and can't be applied
@@ -344,29 +344,29 @@ def test_adapt_round_trip(tmp_path: Path) -> None:
 
         waiting = adapt_actions.apply(context(store, cfg), "use it")
         assert waiting.waiting and waiting.gpus == 0 and waiting.gpu_hours == 0
-        assert waiting.summary.startswith("apply as a local override: Dialect 2.26 for Apollo")
+        assert waiting.summary.startswith("apply as a local override: Dialect 2.27 for Apollo")
         assert not override_dir("apollo").exists()  # nothing changes before the yes
 
         done = actions.approve(
             context(store, cfg), waiting.request_id or 0, gpus=0, gpu_hours=0, confirm=yes
         )
-        assert done.status == "done" and "adapted 2.26 dialect" in done.summary
+        assert done.status == "done" and "adapted 2.27 dialect" in done.summary
         assert adapt.current(store, "apollo") == {}
 
         a = opener(cfg)
         a.version()
-        assert a.dialect.name == "2.26" and a.adapted_locally and a.version_warning is None
+        assert a.dialect.name == "2.27" and a.adapted_locally and a.version_warning is None
         assert a.capabilities.can_submit
         states = {j.name: j.state for j in a.list_jobs()}
         assert State.PAUSED in states.values() and State.UNKNOWN not in states.values()
-        assert adapt.overview("apollo")["applied"][0]["name"] == "2.26"
+        assert adapt.overview("apollo")["applied"][0]["name"] == "2.27"
 
         undone = adapt_actions.undo(context(store, cfg), "back to the release")
         assert "back to the released dialects" in undone.summary
         b = opener(cfg)
         b.version()
         assert b.dialect.origin == "bundled" and b.version_warning
-        assert list((override_dir("apollo").parent / "undone").glob("*-2.26.yaml"))
+        assert list((override_dir("apollo").parent / "undone").glob("*-2.27.yaml"))
 
 
 def test_a_name_that_is_not_a_version_takes_the_detected_versions(tmp_path: Path) -> None:
@@ -374,7 +374,7 @@ def test_a_name_that_is_not_a_version_takes_the_detected_versions(tmp_path: Path
     with Store() as store:
         started = adapt_actions.start(context(store, cfg), "a check", name="check-dec")
         text = (Path(started.details["folder"]) / "candidate.yaml").read_text()
-        assert 'name: "check-dec"' in text and 'versions: ">=2.26,<2.27"' in text
+        assert 'name: "check-dec"' in text and 'versions: ">=2.27,<2.28"' in text
 
 
 def test_a_candidate_changed_after_testing_is_not_applied(tmp_path: Path) -> None:
@@ -406,7 +406,7 @@ def test_untested_acting_is_installed_off(tmp_path: Path) -> None:
     a = opener(cfg)
     a.version()
     assert a.adapted_locally and not a.capabilities.can_submit and a.capabilities.can_list
-    assert "weren't tested" in (override_dir("apollo") / "2.26.yaml").read_text()
+    assert "weren't tested" in (override_dir("apollo") / "2.27.yaml").read_text()
 
 
 def test_a_candidate_touching_the_protected_core_fails_its_test(tmp_path: Path) -> None:
@@ -444,15 +444,15 @@ def test_share_writes_a_branch_and_pushes_nothing(tmp_path: Path) -> None:
         edit_candidate(folder / "candidate.yaml")
         adapt_actions.test(context(store, cfg), "t", live=False)
         out = adapt_actions.share(context(store, cfg), "offer it", repo=repo)
-    assert out.details["branch"] == "adapt/apollo-runai-2.26"
+    assert out.details["branch"] == "adapt/apollo-runai-2.27"
     files = subprocess.run(
-        ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "adapt/apollo-runai-2.26"],
+        ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", "adapt/apollo-runai-2.27"],
         capture_output=True,
         text=True,
         check=True,
     ).stdout.split()
-    assert "packages/hpcnav/src/hpcnav/adapters/runai/dialects/2.26.yaml" in files
-    assert "tests/fixtures/runai/2.26/version.txt" in files
+    assert "packages/hpcnav/src/hpcnav/adapters/runai/dialects/2.27.yaml" in files
+    assert "tests/fixtures/runai/2.27/version.txt" in files
     remotes = subprocess.run(["git", "-C", str(repo), "remote"], capture_output=True, text=True)
     assert remotes.stdout == ""
     assert (
@@ -471,9 +471,9 @@ def test_local_dialects_load_first_and_a_broken_one_is_left_out(tmp_path: Path) 
         .read_text()
         .replace("Pending: waiting", "Pending: waiting\n  Held: waiting")
     )
-    (folder / "2.27.yaml").write_text("name: [broken\n")
+    (folder / "2.28.yaml").write_text("name: [broken\n")
     ds = load_dialects(DIALECTS, overrides=folder)
-    assert [d.name for d in ds] == ["2.24", "2.25"]
+    assert [d.name for d in ds] == ["2.24", "2.25", "2.26"]
     assert ds[1].origin == "local" and "Held" in ds[1].states
 
 

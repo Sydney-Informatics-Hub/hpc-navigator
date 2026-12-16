@@ -5,6 +5,13 @@ contract suite runs against each one (`tests/contract/test_runai_contract.py`). 
 in the stub's docstring. Names are scrubbed: no real users, projects, nodes, hosts or tokens
 (`tests/test_fixture_privacy.py` checks).
 
+## 2.26
+
+**Real** captures (2026-12-16), cut down and scrubbed: two CPU-only jobs, one finished
+(`check-done`) and one stopped (`check-stopped`), and a stopped workspace (`demo-ws-real`), in
+`describe/` and the lists; `version.txt`. From 2.25: `running-1`, `projects.txt`, `whoami.txt`, and
+`project_list.json` without `averageGpuAllocation`, which 2.26 no longer gives.
+
 ## 2.25
 
 | File | What it is |

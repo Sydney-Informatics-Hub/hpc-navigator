@@ -1,0 +1,4 @@
+ Name        Status   Department   GPU Quota   Allocated GPUs   GPU Allocation Ratio 
+─────────────────────────────────────────────────────────────────────────────────────
+ test-proj   Ready    default      8.00        2.50             31.25%
+ other-proj  Ready    default      4.00        0.00             0.00%
